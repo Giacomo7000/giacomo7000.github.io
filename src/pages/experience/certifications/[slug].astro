@@ -1,0 +1,11 @@
+---
+import CertificationDetail from "@components/CertificationDetail.astro";
+import { getCertifications } from "@lib/content";
+
+export async function getStaticPaths() {
+  return (await getCertifications()).map(certification => ({ params: { slug: certification.slug }, props: { certification } }));
+}
+const { certification } = Astro.props;
+---
+
+<CertificationDetail certification={certification} lang="en" />

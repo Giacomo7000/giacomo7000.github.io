@@ -5,9 +5,7 @@ const localizedString = z.object({
   it: z.string()
 });
 
-const projects = defineCollection({
-  type: "content",
-  schema: z.object({
+const portfolioSchema = z.object({
     title: localizedString,
     subtitle: localizedString,
     summary: localizedString,
@@ -34,6 +32,33 @@ const projects = defineCollection({
         body: localizedString
       })).optional()
     })).default([])
+});
+
+const projects = defineCollection({ type: "content", schema: portfolioSchema });
+
+const experiences = defineCollection({
+  type: "content",
+  schema: portfolioSchema.extend({
+    organization: localizedString,
+    period: localizedString,
+    experienceType: localizedString,
+    kind: z.enum(["work", "university", "internship"])
+  })
+});
+
+const certifications = defineCollection({
+  type: "content",
+  schema: z.object({
+    title: localizedString,
+    summary: localizedString,
+    issuer: z.string(),
+    issued: z.string().regex(/^\d{4}-\d{2}$/),
+    credentialId: z.string(),
+    verificationUrl: z.string().url(),
+    cover: z.string(),
+    badge: z.string(),
+    badgeAlt: localizedString,
+    order: z.number()
   })
 });
 
@@ -60,4 +85,4 @@ const archive = defineCollection({
   })
 });
 
-export const collections = { projects, archive };
+export const collections = { projects, archive, experiences, certifications };

@@ -160,3 +160,28 @@ PUBLIC_UMAMI_SCRIPT_URL
 ```
 
 Analytics scripts render only when their public variables are configured.
+
+## Experience and certifications
+
+`/experience` and `/it/experience` present work, university-team activities, and
+internships separately from the project portfolio. Edit localized entries in
+`src/content/experiences/`; `order` controls the display order, while `period`
+keeps dates and durations explicit without inferring missing dates. Driverless
+is labeled as an unpaid university-team experience.
+
+`src/content/certifications/` supplies certification cards and detail pages under
+`/experience/certifications/<slug>`. Cards use the issuer logo (`cover`); detail
+pages use the original badge (`badge`) and expose the supplied verification URL
+and credential ID. Anthropic and Thinking Flows logos were supplied by the owner;
+the Claude Academy badge was extracted from the owner's original PDF. Images
+are stored in `public/assets/experience/` and `public/assets/certifications/`.
+
+AiperTech and Driverless now belong to the experience collection. Astro's static
+redirect pages preserve their former EN/IT project URLs. Cross-site search
+includes projects, experiences, certifications, and archive entries with localized
+result types. The Home fills its three project slots from featured projects first,
+then remaining projects, so migrated experiences cannot reappear as projects.
+
+Run `pnpm test:build` after `pnpm build` to verify the experience migration,
+credential data, navigation order, and all local links and images in the build.
+These integration checks also run in the GitHub Pages deployment workflow.

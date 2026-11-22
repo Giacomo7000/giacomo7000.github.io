@@ -3,12 +3,11 @@ import BaseLayout from "@layouts/BaseLayout.astro";
 import SectionHeading from "@components/SectionHeading.astro";
 import ProjectCard from "@components/ProjectCard.astro";
 import Search from "@components/Search.astro";
-import { getProjects, getArchiveEntries, buildSearchItems } from "@lib/content";
+import { getProjects, getSearchItems } from "@lib/content";
 
 const lang = "en";
 const projects = await getProjects();
-const archive = await getArchiveEntries();
-const searchItems = buildSearchItems(projects, archive);
+const searchItems = await getSearchItems();
 ---
 
 <BaseLayout lang={lang} title="Projects" path="/projects" description="Projects by Giacomo Mariuzza across applied AI, software, university work, and personal digital products.">

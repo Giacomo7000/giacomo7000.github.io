@@ -5,6 +5,7 @@ import { t, localize, localizedPath } from "@lib/i18n";
 const { items, lang } = Astro.props as { items: any[]; lang: Lang };
 const localizedItems = items.map((item) => ({
   ...item,
+  type: localize(item.type, lang),
   title: localize(item.title, lang),
   summary: localize(item.summary, lang),
   href: localizedPath(lang, item.href)

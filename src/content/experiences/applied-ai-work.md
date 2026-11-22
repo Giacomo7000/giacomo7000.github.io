@@ -18,9 +18,19 @@ role:
   en: "AI Solutions Consultant | AI Developer"
   it: "AI Solutions Consultant | AI Developer"
 technologies: ["AI applications", "OpenAI APIs", "Chatbots", "Automation", "Solutions consulting"]
-featured: true
+featured: false
 cover: "/assets/projects/aipertech.png"
 coverFit: "logo"
+organization:
+  en: "AiperTech"
+  it: "AiperTech"
+period:
+  en: "June 2025 – Present"
+  it: "Giugno 2025 – Presente"
+experienceType:
+  en: "Professional experience"
+  it: "Esperienza professionale"
+kind: "work"
 sections:
   - title:
       en: "Context"

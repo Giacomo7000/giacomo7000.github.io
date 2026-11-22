@@ -4,17 +4,19 @@ import type { Lang } from "@data/site";
 import { localize, localizedPath, t } from "@lib/i18n";
 import { formatProjectDate } from "@lib/dates";
 
-const { project, lang } = Astro.props as { project: CollectionEntry<"projects">; lang: Lang };
-const displayDate = formatProjectDate(project.data, lang);
+const { project, lang } = Astro.props as { project: CollectionEntry<"projects"> | CollectionEntry<"experiences">; lang: Lang };
+const experience = project.collection === "experiences" ? project : undefined;
+const displayDate = experience ? localize(experience.data.period, lang) : formatProjectDate(project.data, lang);
+const sectionPath = experience ? "/experience" : "/projects";
 const detailCover = project.data.detailCover || project.data.cover;
 const sectionParagraphs = (body: string) => body.split(/\n\s*\n/).map((paragraph) => paragraph.trim()).filter(Boolean);
 ---
 
 <article class:list={["detail", "container", { "work-overview": project.slug === "applied-ai-work" }]}>
-  <a class="back-link" href={localizedPath(lang, "/projects")}>{t(lang, "backProjects")}</a>
+  <a class="back-link" href={localizedPath(lang, sectionPath)}>{t(lang, experience ? "backExperience" : "backProjects")}</a>
   <header class="detail-hero reveal">
     <div>
-      <p class="eyebrow">{localize(project.data.status, lang)} · {displayDate}</p>
+      <p class="eyebrow">{experience ? localize(experience.data.organization, lang) : localize(project.data.status, lang)} · {displayDate}</p>
       <h1>{localize(project.data.title, lang)}</h1>
       <p class="lead">{localize(project.data.subtitle, lang)}</p>
     </div>
@@ -22,8 +24,8 @@ const sectionParagraphs = (body: string) => body.split(/\n\s*\n/).map((paragraph
   </header>
   <dl class="facts card reveal">
     <div><dt>{t(lang, "role")}</dt><dd>{localize(project.data.role, lang)}</dd></div>
-    <div><dt>{t(lang, "status")}</dt><dd>{localize(project.data.status, lang)}</dd></div>
-    <div><dt>{t(lang, "year")}</dt><dd>{displayDate}</dd></div>
+    <div><dt>{t(lang, experience ? "experienceType" : "status")}</dt><dd>{experience ? localize(experience.data.experienceType, lang) : localize(project.data.status, lang)}</dd></div>
+    <div><dt>{t(lang, experience ? "period" : "year")}</dt><dd>{displayDate}</dd></div>
   </dl>
   <section class="detail-body">
     {project.data.sections.map((section) => (

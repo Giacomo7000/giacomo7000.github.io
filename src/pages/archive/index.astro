@@ -3,12 +3,11 @@ import BaseLayout from "@layouts/BaseLayout.astro";
 import SectionHeading from "@components/SectionHeading.astro";
 import ArchiveCard from "@components/ArchiveCard.astro";
 import Search from "@components/Search.astro";
-import { getProjects, getArchiveEntries, buildSearchItems } from "@lib/content";
+import { getArchiveEntries, getSearchItems } from "@lib/content";
 
 const lang = "en";
 const archive = await getArchiveEntries();
-const projects = await getProjects();
-const searchItems = buildSearchItems(projects, archive);
+const searchItems = await getSearchItems();
 ---
 
 <BaseLayout lang={lang} title="Archive" path="/archive" description="Archive of events, milestones, conferences, and short reflections by Giacomo Mariuzza.">

@@ -1,0 +1,16 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import ProjectDetail from "@components/ProjectDetail.astro";
+import { getExperienceEntries } from "@lib/content";
+import { localize, localizedPath } from "@lib/i18n";
+
+export async function getStaticPaths() {
+  return (await getExperienceEntries()).map(project => ({ params: { slug: project.slug }, props: { project } }));
+}
+const { project } = Astro.props;
+const lang = "it";
+---
+
+<BaseLayout lang={lang} title={localize(project.data.title, lang)} description={localize(project.data.summary, lang)} path={localizedPath(lang, `/experience/${project.slug}`)} image={project.data.cover || "/og-image.svg"}>
+  <ProjectDetail project={project} lang={lang} />
+</BaseLayout>

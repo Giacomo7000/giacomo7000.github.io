@@ -1,0 +1,45 @@
+---
+import type { CollectionEntry } from "astro:content";
+import type { Lang } from "@data/site";
+import { localize, localizedPath, t } from "@lib/i18n";
+import { formatMonthYear } from "@lib/dates";
+
+const { entry, lang } = Astro.props as { entry: CollectionEntry<"experiences"> | CollectionEntry<"certifications">; lang: Lang };
+const certification = entry.collection === "certifications";
+const href = localizedPath(lang, `/experience/${certification ? "certifications/" : ""}${entry.slug}`);
+const organization = certification ? entry.data.issuer : localize(entry.data.organization, lang);
+const period = certification ? formatMonthYear(entry.data.issued, lang) : localize(entry.data.period, lang);
+const category = certification ? "Claude Academy" : localize(entry.data.experienceType, lang);
+const logo = certification || entry.data.coverFit === "logo";
+---
+
+<a class="experience-card card reveal" href={href} aria-label={localize(entry.data.title, lang)}>
+  <div class:list={["cover", { "logo-cover": logo, "anthropic-cover": certification }]}>
+    <img src={entry.data.cover} alt="" loading="lazy" />
+  </div>
+  <div class="card-body">
+    <p class="category">{category}</p>
+    <h3>{localize(entry.data.title, lang)}</h3>
+    <p class="meta">{organization} · {period}</p>
+    <p class="summary">{localize(entry.data.summary, lang)}</p>
+    <span class="text-link">{t(lang, certification ? "viewCertification" : "viewExperience")}</span>
+  </div>
+</a>
+
+<style>
+  .experience-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; transition: transform var(--transition), border-color var(--transition); }
+  .experience-card:hover { color: var(--text); transform: translateY(-3px); border-color: var(--accent); }
+  .cover { display: grid; place-items: center; aspect-ratio: 16 / 10; background: var(--surface-strong); overflow: hidden; }
+  .cover img { width: 100%; height: 100%; object-fit: cover; }
+  .logo-cover { padding: 24px; background: color-mix(in srgb, var(--surface) 72%, var(--accent) 6%); }
+  .logo-cover img { width: 100%; height: 100%; max-height: 180px; object-fit: contain; }
+  .anthropic-cover { padding: 0; background: #faf7f6; }
+  .anthropic-cover img { max-height: none; }
+  .card-body { display: flex; flex: 1; flex-direction: column; align-items: start; gap: 14px; padding: 22px; }
+  .category { color: var(--accent); font-size: 0.875rem; font-weight: 650; }
+  h3 { font-size: 1.22rem; line-height: 1.25; }
+  .meta { color: var(--muted); font-size: 0.875rem; }
+  .summary { color: var(--muted); }
+  .text-link { margin-top: auto; padding-top: 6px; color: var(--accent); font-weight: 700; }
+  @media (prefers-reduced-motion: reduce) { .experience-card:hover { transform: none; } }
+</style>
