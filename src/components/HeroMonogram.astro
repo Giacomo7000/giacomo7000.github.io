@@ -45,7 +45,7 @@ const strokes = [
 <style>
   .home-monogram {
     position: relative;
-    width: clamp(180px, 22vw, 268px);
+    width: var(--hero-monogram-width, clamp(180px, 22vw, 268px));
     aspect-ratio: 1;
   }
   .home-monogram :global(.gm-logo) { display: block; width: 100%; height: 100%; }

@@ -170,6 +170,12 @@ const navigation = navItems.map(item => {
     pointer-events: none;
   }
   .menu-toggle { display: none; }
+  @media (min-width: 921px) {
+    .site-header[data-preview-home] .nav {
+      width: min(100% - 32px, max(78%, 56rem), var(--max));
+      min-height: clamp(56px, 4.5vw, 66px);
+    }
+  }
   @media (max-width: 860px) {
     .nav { min-height: 58px; flex-wrap: wrap; gap: 0; }
     .nav-panel { display: block; width: 100%; padding-bottom: 10px; }

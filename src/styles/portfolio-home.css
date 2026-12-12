@@ -103,6 +103,16 @@
 .home-contact .button:hover { background: var(--text); color: var(--bg); }
 .home-contact .button:focus-visible { outline-color: var(--bg); }
 @media (min-width: 921px) {
+  .portfolio-home .container {
+    width: min(100% - var(--home-gutter), max(80%, 58rem), 1160px);
+  }
+  .home-opening {
+    container-type: inline-size;
+    column-gap: 7.5%;
+  }
+  .home-opening h1 { font-size: clamp(4.5rem, 11cqi, 8rem); }
+  .home-opening .lead { font-size: clamp(1rem, 1.63cqi, 1.18rem); }
+  .home-art { --hero-monogram-width: clamp(180px, 23.1cqi, 268px); }
   .home-section-label { position: sticky; top: 94px; }
   .home-heading .lead { max-width: 56ch; }
 }
