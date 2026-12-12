@@ -1,0 +1,235 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Button from "@components/Button.astro";
+import ArchiveCard from "@components/ArchiveCard.astro";
+import HeroMonogram from "@components/HeroMonogram.astro";
+import ExperienceRows from "@components/ExperienceRows.astro";
+import FeaturedProjects from "@components/FeaturedProjects.astro";
+import { site, type Lang } from "@data/site";
+import { getFeaturedProjects, getArchiveListings, getExperienceEntries, getCertifications } from "@lib/content";
+import { formatMonthYear } from "@lib/dates";
+import { t, localize, localizedPath } from "@lib/i18n";
+import "../styles/portfolio-home.css";
+
+const { lang } = Astro.props as { lang: Lang };
+const [projects, { fieldwork, events }, experiences, certifications] = await Promise.all([
+  getFeaturedProjects(), getArchiveListings(), getExperienceEntries(), getCertifications()
+]);
+const copy = lang === "it" ? {
+  intro: "In AiperTech lavoro con i clienti per capire dove l’AI può essere utile. Valuto la fattibilità delle loro idee e sviluppo con il team applicazioni per analizzare documenti e automatizzare attività.",
+  aboutLink: "Il mio percorso e il mio metodo",
+  education: "Doppia laurea",
+  educationLabel: "Magistrale in AI & Cybersecurity con l’Università di Klagenfurt, in corso",
+  certification: "Certificazione",
+  hackathons: "Hackathon",
+  hackathonsLabel: "Due secondi posti a Trieste e Feletto",
+  allFieldwork: "Vedi tutto",
+  explore: "Il mio percorso",
+  contributionTitle: "Hackathon e interventi",
+  workTitle: "Esperienze lavorative",
+  workLead: "Esperienze professionali, attività in team universitari e tirocini.",
+  workLink: "Esperienze e certificazioni",
+  projectsLead: "Seleziona un progetto per vedere il problema che ho affrontato e cosa ho costruito.",
+  events: "Eventi",
+  eventsLead: "Appunti dalle conferenze e dagli incontri a cui ho assistito.",
+  archiveLink: "Tutto l’archivio",
+  contactTitle: "Trasformiamo le idee in soluzioni AI.",
+  contactLead: "Vuoi parlare di sviluppo AI, consulenza tecnica o possibili collaborazioni? Mettiamoci in contatto."
+} : {
+  intro: "At AiperTech, I help clients figure out where AI can make a difference and what’s feasible. Then I work with developers to build tools that analyse documents and automate routine tasks.",
+  aboutLink: "My background and how I work",
+  education: "Dual degree",
+  educationLabel: "Master’s in AI & Cybersecurity with the University of Klagenfurt, in progress",
+  certification: "Certification",
+  hackathons: "Hackathons",
+  hackathonsLabel: "Second place in Trieste and Feletto",
+  allFieldwork: "See all",
+  explore: "My background",
+  contributionTitle: "Hackathons and talks",
+  workTitle: "My work experience",
+  workLead: "Client work, university teams and internships.",
+  workLink: "Experience and certifications",
+  projectsLead: "Explore what I built, the problems behind each project and how I approached them.",
+  events: "Events",
+  eventsLead: "What I took away from the conferences and talks I attended.",
+  archiveLink: "Explore the archive",
+  contactTitle: "Let’s talk about your AI project.",
+  contactLead: "Get in touch about AI development, technical consulting or working together."
+};
+const href = (path: string) => localizedPath(lang, path);
+---
+
+<BaseLayout lang={lang} title={site.name} path={href("/")}>
+  <div class="portfolio-home">
+    <section class="home-opening container" id="top" aria-labelledby="home-title">
+      <div class="home-intro">
+        <p class="home-role eyebrow">{site.headlineRole}</p>
+        <h1 id="home-title">Giacomo <span>Mariuzza</span></h1>
+        <p class="lead">{copy.intro}</p>
+        <div class="button-row home-actions">
+          <Button href="#about">{copy.explore} <span aria-hidden="true">↓</span></Button>
+          <Button href={href("/contact")} variant="secondary">{t(lang, "contactMe")}</Button>
+          <a class="home-cv" href={site.cvPath[lang]}>{t(lang, "viewCv")} <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="home-art" aria-hidden="true">
+        <HeroMonogram />
+      </div>
+    </section>
+
+    <section class="home-section home-overview" id="about" aria-labelledby="about-title">
+      <div class="container home-section-grid">
+        <h2 id="about-title" class="home-section-label eyebrow">{t(lang, "about")}</h2>
+        <div class="home-overview-content">
+          <div class="home-facts">
+            <a href={href("/about") + "#journey-title"}><strong>{copy.education}</strong><span>{copy.educationLabel}</span></a>
+            {certifications.length > 0 && <a href="#home-certifications"><strong>{certifications[0].data.issuer}</strong><span>{copy.certification}</span></a>}
+            <a href="#contributions"><strong>{copy.hackathons}</strong><span>{copy.hackathonsLabel}</span></a>
+          </div>
+          <a class="home-text-link" href={href("/about")}>{copy.aboutLink} <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-section" id="experience" aria-labelledby="work-title">
+      <div class="container home-section-grid">
+        <p class="home-section-label eyebrow" data-home-motion>{t(lang, "experience")}</p>
+        <div class="home-section-content">
+          <div class="home-heading" data-home-motion>
+            <h2 id="work-title">{copy.workTitle}</h2>
+            <p class="lead">{copy.workLead}</p>
+          </div>
+          <ExperienceRows entries={experiences} lang={lang} />
+          {certifications.length > 0 && <div class="home-credentials" id="home-certifications">
+            <h3>{t(lang, "certifications")}</h3>
+            {certifications.map(({ slug, data }) => (
+              <article class="home-credential">
+                <a class="credential-image" href={href(`/experience/certifications/${slug}`)} aria-label={t(lang, "viewCertification")}><img src={data.badge} alt="" loading="lazy" /></a>
+                <div>
+                  <p class="credential-issuer">{data.issuer} · {formatMonthYear(data.issued, lang)}</p>
+                  <h4><a href={href(`/experience/certifications/${slug}`)}>{localize(data.title, lang)}</a></h4>
+                  <p>{localize(data.summary, lang)}</p>
+                  <a class="home-text-link" href={data.verificationUrl} target="_blank" rel="noopener noreferrer">{t(lang, "verifyCertification")} <span aria-hidden="true">↗</span></a>
+                </div>
+              </article>
+            ))}
+          </div>}
+          <a class="home-text-link" href={href("/experience")}>{copy.workLink} <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-section" id="contributions" aria-labelledby="contributions-title">
+      <div class="container home-section-grid">
+        <p class="home-section-label eyebrow">{t(lang, "contributions")}</p>
+        <div class="home-section-content">
+          <div class="home-heading"><h2 id="contributions-title">{copy.contributionTitle}</h2></div>
+          <div class="home-events home-contributions">
+            {fieldwork.slice(0, 4).map(entry => <div data-home-motion><ArchiveCard entry={entry} lang={lang} highlight /></div>)}
+          </div>
+          <a class="home-text-link" href={href("/fieldwork")}>{copy.allFieldwork} <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-section home-projects" id="projects" aria-labelledby="projects-title">
+      <div class="container home-section-grid">
+        <p class="home-section-label eyebrow" data-home-motion>{t(lang, "projects")}</p>
+        <div class="home-section-content">
+          <div class="home-heading" data-home-motion>
+            <h2 id="projects-title">{t(lang, "featuredProjects")}</h2>
+            <p class="lead">{copy.projectsLead}</p>
+          </div>
+          <FeaturedProjects projects={projects} lang={lang} />
+          <a class="home-text-link" href={href("/projects")}>{t(lang, "allProjects")} <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-section" id="archive" aria-labelledby="archive-title">
+      <div class="container home-section-grid">
+        <p class="home-section-label eyebrow" data-home-motion>{copy.events}</p>
+        <div class="home-section-content">
+          <div class="home-heading" data-home-motion>
+            <h2 id="archive-title">{t(lang, "latestArchive")}</h2>
+            <p class="lead">{copy.eventsLead}</p>
+          </div>
+          <div class="home-events home-latest-archive">
+            {events.slice(0, 4).map((entry, index) => (
+              <div data-home-motion style={`--motion-delay: ${index * 65}ms`}>
+                <ArchiveCard entry={entry} lang={lang} />
+              </div>
+            ))}
+          </div>
+          <a class="home-text-link" href={href("/archive")}>{copy.archiveLink} <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-section home-contact" id="contact" aria-labelledby="contact-title">
+      <div class="container home-section-grid" data-home-motion>
+        <p class="home-section-label eyebrow">{t(lang, "contact")}</p>
+        <div class="home-heading">
+          <h2 id="contact-title">{copy.contactTitle}</h2>
+          <p class="lead">{copy.contactLead}</p>
+          <Button href={href("/contact")}>{t(lang, "contactMe")} <span aria-hidden="true">↗</span></Button>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  const home = document.querySelector(".portfolio-home");
+  home?.addEventListener("click", (event) => {
+    if (!(event instanceof MouseEvent) || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (!(event.target instanceof Element)) return;
+
+    const link = event.target.closest<HTMLAnchorElement>("a[href]");
+    const section = link?.closest<HTMLElement>(".portfolio-home > section");
+    if (!link || !section || link.target || link.origin !== location.origin || link.pathname === location.pathname) return;
+
+    const links = [...section.querySelectorAll("a[href]")];
+    history.replaceState({
+      ...history.state,
+      portfolioReturn: {
+        section: section.id,
+        linkIndex: links.indexOf(link),
+        offset: link.getBoundingClientRect().top,
+        projectTab: home.querySelector("[data-featured-projects] [aria-selected='true']")?.id,
+        openExperience: home.querySelector("details.experience-row[open]")?.id
+      }
+    }, "");
+  });
+
+  window.addEventListener("pageshow", () => {
+    const { portfolioReturn, ...state } = history.state ?? {};
+    if (!portfolioReturn) return;
+
+    if (portfolioReturn.projectTab) document.getElementById(portfolioReturn.projectTab)?.click();
+    const experience = document.getElementById(portfolioReturn.openExperience ?? "");
+    if (experience instanceof HTMLDetailsElement) experience.open = true;
+
+    const section = document.getElementById(portfolioReturn.section);
+    const link = section?.querySelectorAll("a[href]")[portfolioReturn.linkIndex];
+    if (!link) return;
+
+    // Restore the link's position after the browser restores the page and its native scroll offset.
+    requestAnimationFrame(() => {
+      const top = window.scrollY + link.getBoundingClientRect().top - portfolioReturn.offset;
+      window.scrollTo({ top, behavior: "instant" });
+      history.replaceState(state, "");
+    });
+  });
+
+  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        target.classList.add("home-motion-in");
+        observer.unobserve(target);
+      }
+    }, { threshold: 0.1 });
+    document.querySelectorAll("[data-home-motion]").forEach((element) => observer.observe(element));
+  }
+</script>

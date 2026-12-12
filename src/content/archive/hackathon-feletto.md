@@ -1,14 +1,25 @@
 ---
 title:
-  en: "mobilitIAmo - hackathon second place"
+  en: "mobilitIAmo: Second Place in Feletto"
   it: "mobilitIAmo - secondo posto hackathon"
 summary:
-  en: "A second-place hackathon concept for accessible multimodal mobility, combining real-time transport data and an Italian conversational AI interface."
-  it: "Un concept hackathon arrivato secondo, dedicato alla mobilita' multimodale accessibile con dati real-time e interfaccia AI conversazionale in italiano."
+  en: "Our team took second place with an idea for accessible journeys that combine public transport and shared mobility."
+  it: "Un concept hackathon arrivato secondo, dedicato alla mobilità multimodale accessibile con dati real-time e interfaccia AI conversazionale in italiano."
 date: "2025-10-16"
 location: "Feletto Umberto, Italy"
 order: 640
 cover: "/assets/archive/hackathon-feletto.webp"
+contribution:
+  order: 2
+  title:
+    it: "mobilitIAmo"
+    en: "mobilitIAmo"
+  context:
+    it: "2° posto · Hackathon di Feletto"
+    en: "2nd place · Feletto hackathon"
+  description:
+    it: "Con il team ho lavorato a una proposta per trovare percorsi accessibili combinando dati di trasporto in tempo reale e un assistente AI in italiano. La squadra ha ricevuto un premio di 1.000 euro."
+    en: "My team pitched an accessible route planner with live transport data and an Italian-speaking assistant. Our proposal won €1,000."
 gallery: ["/assets/archive/hackathon-feletto.webp", "/assets/archive/hackathon-feletto-screen-1.webp", "/assets/archive/hackathon-feletto-screen-2.webp"]
 tags: ["Hackathon", "Mobility", "Accessibility", "AI"]
 sections:
@@ -16,18 +27,18 @@ sections:
       en: "Concept"
       it: "Concept"
     body:
-      en: "mobilitIAmo was designed as a platform that unifies bus, taxi, bike, and scooter information with accessibility data and a conversational AI chatbot in Italian. The idea was to reduce the friction created by having too many disconnected mobility tools."
-      it: "mobilitIAmo e' stata pensata come piattaforma che unisce informazioni su bus, taxi, bici e monopattini con dati di accessibilita' e un chatbot AI conversazionale in italiano. L'idea era ridurre l'attrito creato da troppi strumenti di mobilita' separati."
+      en: "We designed mobilitIAmo around one question: how can I get there with the options I can actually use? The proposal brought buses, taxis, shared bikes and scooters together with accessibility information and an assistant that could answer questions in Italian."
+      it: "mobilitIAmo è stata pensata come piattaforma che unisce informazioni su bus, taxi, bici e monopattini con dati di accessibilità e un chatbot AI conversazionale in italiano. L'idea era ridurre l'attrito creato da troppi strumenti di mobilità separati."
   - title:
-      en: "Problem"
+      en: "Who it was for"
       it: "Problema"
     body:
-      en: "The project treated mobility as access to the city, especially for older people, people with disabilities, students, and families who need reliable real-time and accessibility-aware information. It was a good exercise in connecting AI with a concrete public-service problem."
-      it: "Il progetto considerava la mobilita' come accesso alla citta', soprattutto per anziani, persone con disabilita', studenti e famiglie che hanno bisogno di informazioni affidabili, real-time e attente all'accessibilita'. E' stato un buon esercizio per collegare l'AI a un problema concreto di servizio pubblico."
+      en: "People with disabilities, older people, students and families often need current information before choosing a route. We wanted to give them one place to check which options were available and which would work for them."
+      it: "Il progetto considerava la mobilità come accesso alla città, soprattutto per anziani, persone con disabilità, studenti e famiglie che hanno bisogno di informazioni affidabili, real-time e attente all'accessibilità. È stato un buon esercizio per collegare l'AI a un problema concreto di servizio pubblico."
   - title:
-      en: "Technical notes"
-      it: "Note tecniche"
+      en: "The route planner and the result"
+      it: "Il calcolo del percorso e il risultato"
     body:
-      en: "The proposal used TPL FVG and OpenData FVG as transport-data sources, with real GPS positions for buses, taxis, and sharing services. The conversational layer was designed around a custom Ollama LLM chatbot, connected to route combinations and accessibility-aware data. The team placed second and received a 1,000 euro prize."
-      it: "La proposta usava TPL FVG e OpenData FVG come fonti dati per il trasporto, con posizioni GPS reali per bus, taxi e servizi sharing. Il livello conversazionale era pensato intorno a un chatbot LLM custom con Ollama, collegato a combinazioni di percorso e dati di accessibilita'. Il team si e' classificato secondo e ha ricevuto un premio da 1.000 euro."
+      en: "The idea was to use live vehicle locations and regional transport data to suggest routes suited to each traveller’s accessibility needs. We placed second and received €1,000."
+      it: "La proposta prevedeva l’uso delle posizioni in tempo reale e dei dati regionali sui trasporti per suggerire itinerari adatti alle esigenze di accessibilità di ciascuna persona. Il team si è classificato secondo e ha ricevuto un premio di 1.000 euro."
 ---

@@ -3,10 +3,10 @@ title:
   en: "Computer Vision Tracking"
   it: "Tracking in Computer Vision"
 subtitle:
-  en: "Face detection with digital zoom and people tracking with a moving camera."
+  en: "Keeping a face in frame with digital zoom and a moving camera."
   it: "Rilevamento volti con zoom digitale e tracking di persone con telecamera mobile."
 summary:
-  en: "A university computer vision project focused on real-time detection, dynamic digital zoom, smoothing, and mobile-camera tracking."
+  en: "I prototyped two ways to keep people in frame in real time, then fixed a bottleneck that stalled the moving-camera demo."
   it: "Un progetto universitario di computer vision su rilevamento in tempo reale, zoom digitale dinamico, smoothing e tracking con camera mobile."
 year: "December 2025"
 date: "2025-12"
@@ -22,21 +22,21 @@ featured: false
 cover: "/assets/projects/computer-vision.png"
 sections:
   - title:
-      en: "Problem"
+      en: "The two challenges"
       it: "Problema"
     body:
-      en: "Two distinct problems related to real-time visual tracking. The first: maintaining a constant face size in the frame when a person moves closer or farther away, without manual zoom control. The second, more complex one: making a mobile gimbal camera automatically follow a person, keeping them centered without the system freezing under inference load."
+      en: "First, I wanted the image to keep a face the same size as the person moved closer or farther away. The second prototype used a motorised camera that turned to follow the person and keep them centred."
       it: "Due problemi distinti legati al tracking visivo in tempo reale. Il primo: mantenere una dimensione costante del volto nel frame quando la persona si avvicina o si allontana, senza controllo manuale dello zoom. Il secondo, più complesso: far inseguire automaticamente una persona a una telecamera gimbal mobile, mantenendola centrata senza che il sistema si blocchi sotto il carico dell'inferenza."
   - title:
-      en: "Technical approach"
+      en: "Making tracking work in real time"
       it: "Approccio tecnico"
     body:
-      en: "For the first problem I used a Haar Cascade classifier (OpenCV), with a persistent reference size, digital zoom clamped between 0.5x and 4x, and EMA smoothing to avoid abrupt transitions. For the second I used YOLOv8 for people detection, but the first monolithic prototype froze for 5-10 seconds every time it detected someone, collapsing from 25 to 2-3 FPS. I isolated the cause in the backpressure between video capture and inference, and redesigned the system with three separate processes (capture, inference, gimbal control) communicating through RAM disk, with rate limiting at 15Hz and a 90px dead zone on gimbal commands."
-      it: "Per il primo problema ho usato un classificatore Haar Cascade (OpenCV), con una dimensione di riferimento persistente, zoom digitale clampato tra 0.5x e 4x, e smoothing EMA per evitare transizioni brusche. Per il secondo ho usato YOLOv8 per il rilevamento persone, ma il primo prototipo monolitico si bloccava 5-10 secondi ogni volta che rilevava qualcuno, crollando da 25 a 2-3 FPS. Ho isolato la causa nel backpressure tra acquisizione video e inferenza, e ho riprogettato il sistema con tre processi separati (acquisizione, inferenza, controllo gimbal) comunicanti tramite RAM disk, con rate limiting a 15Hz e una dead zone di 90px sui comandi al gimbal."
+      en: "For fixed framing, I limited digital zoom to 0.5×–4× and smoothed changes to avoid jumps. The moving-camera prototype initially froze for 5–10 seconds at a time and dropped from 25 to 2–3 frames per second. I traced the slowdown to image capture waiting on detection. Separating capture, detection and camera control restored the frame rate to more than 25 FPS. I capped control updates at 15 Hz and added a 90-pixel dead zone to avoid unnecessary movement."
+      it: "Per mantenere il volto della stessa dimensione ho limitato lo zoom digitale tra 0,5× e 4× e smussato le variazioni. Il primo prototipo con camera mobile si bloccava per 5–10 secondi e scendeva da 25 a 2–3 fotogrammi al secondo. Ho separato acquisizione, riconoscimento e controllo della camera, portando il sistema a oltre 25 fotogrammi al secondo. Ho limitato i comandi a 15 Hz e introdotto una zona di 90 pixel in cui la camera non si muove."
   - title:
-      en: "Learning"
+      en: "What I learned"
       it: "Apprendimento"
     body:
-      en: "The project made me approach the same theme, real-time visual tracking, from two opposite angles. In the first case I deliberately chose a classical method for energy efficiency, thinking about IoT- or drone-like constraints. In the second, where accuracy mattered more, I had to solve problems typical of a deep learning system in production: the jump from 2-3 to 25+ FPS did not come from optimizing code, but from rethinking the architecture. It was a practical demonstration that, in real-time systems, architecture matters more than local optimization."
+      en: "The fixed-camera demo called for a lightweight approach that could work on devices with limited power. The moving-camera demo needed more accurate detection and a design that could keep up with live video. Moving the work into separate processes made the biggest difference."
       it: "Il progetto mi ha fatto affrontare lo stesso tema, tracking visivo in tempo reale, da due angolazioni opposte. Nel primo caso ho scelto consapevolmente un metodo classico per l'efficienza energetica, pensando a vincoli simili a IoT o drone. Nel secondo, dove contava più l'accuratezza, ho dovuto risolvere i problemi tipici di un sistema deep learning in produzione: il salto da 2-3 a 25+ FPS non è arrivato ottimizzando il codice, ma ripensando l'architettura. È stata la dimostrazione pratica che, nei sistemi real-time, l'architettura conta più dell'ottimizzazione locale."
 ---

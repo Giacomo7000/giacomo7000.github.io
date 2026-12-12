@@ -1,0 +1,111 @@
+---
+import type { getFeaturedProjects } from "@lib/content";
+import type { Lang } from "@data/site";
+import { localize, t } from "@lib/i18n";
+import ProjectCard from "./ProjectCard.astro";
+
+const { projects, lang } = Astro.props as { projects: Awaited<ReturnType<typeof getFeaturedProjects>>; lang: Lang };
+---
+
+<div class="featured-projects" data-featured-projects data-home-motion>
+  <div class="featured-tabs" role="tablist" aria-label={t(lang, "featuredProjects")} hidden>
+    {projects.map(({ project: { slug, data }, spotlight }, index) => (
+      <button id={`tab-${slug}`} type="button" role="tab" aria-controls={`panel-${slug}`} aria-selected={index === 0 ? "true" : "false"} tabindex={index === 0 ? 0 : -1}>
+        <strong>{localize(spotlight.title ?? data.title, lang)}</strong>
+        <span>{localize(spotlight.caption, lang)}</span>
+      </button>
+    ))}
+  </div>
+  {projects.map(({ project, spotlight }) => (
+    <div class="featured-panel" id={`panel-${project.slug}`} data-project-panel>
+      <ProjectCard project={project} lang={lang} variant="feature" title={localize(spotlight.title ?? project.data.title, lang)} description={localize(spotlight.description, lang)} />
+    </div>
+  ))}
+</div>
+
+<script>
+  const explorer = document.querySelector("[data-featured-projects]");
+  const tablist = explorer?.querySelector<HTMLElement>("[role='tablist']");
+  const tabs = Array.from(tablist?.querySelectorAll<HTMLButtonElement>("[role='tab']") ?? []);
+  const panels = Array.from(explorer?.querySelectorAll<HTMLElement>("[data-project-panel]") ?? []);
+  if (tablist && tabs.length > 1 && tabs.length === panels.length) {
+    const select = (index: number) => {
+      tabs.forEach((tab, position) => {
+        const active = position === index;
+        tab.tabIndex = active ? 0 : -1;
+        tab.setAttribute("aria-selected", String(active));
+        panels[position].hidden = !active;
+      });
+    };
+    tabs.forEach((tab, index) => {
+      panels[index].setAttribute("role", "tabpanel");
+      panels[index].setAttribute("aria-labelledby", tab.id);
+      tab.addEventListener("click", () => select(index));
+      tab.addEventListener("keydown", (event) => {
+        const nextByKey: Record<string, number> = {
+          ArrowRight: (index + 1) % tabs.length,
+          ArrowLeft: (index + tabs.length - 1) % tabs.length,
+          Home: 0,
+          End: tabs.length - 1,
+        };
+        const next = nextByKey[event.key];
+        if (typeof next !== "number") return;
+        event.preventDefault();
+        select(next);
+        tabs[next].focus();
+      });
+    });
+    select(0);
+    tablist.hidden = false;
+  }
+</script>
+
+<style>
+  .featured-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px clamp(14px, 2vw, 26px);
+    margin-bottom: 24px;
+  }
+  .featured-tabs[hidden] { display: none; }
+  .featured-tabs button {
+    position: relative;
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: 4px;
+    text-align: start;
+    min-height: 68px;
+    padding: 12px 0;
+    border: 0;
+    color: var(--muted);
+    background: transparent;
+    border-bottom: 1px solid var(--line);
+    font-weight: 720;
+    font-size: clamp(0.75rem, 1.5vw, 0.94rem);
+    line-height: 1.2;
+    cursor: pointer;
+    transition: color 180ms ease-out, background 180ms ease-out;
+  }
+  .featured-tabs button strong { font-size: 0.97rem; color: var(--text); }
+  .featured-tabs button span { color: var(--muted); font-size: 0.8rem; font-weight: 460; line-height: 1.3; }
+  .featured-tabs button:focus-visible { z-index: 1; }
+  @media (max-width: 640px) {
+    .featured-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 18px; }
+    .featured-tabs button { min-height: 44px; align-content: center; }
+    .featured-tabs button span { display: none; }
+  }
+  .featured-tabs button:hover strong, .featured-tabs button[aria-selected="true"] strong { color: var(--accent); }
+  .featured-tabs button[aria-selected="true"]::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 2px;
+    background: var(--accent);
+  }
+  .featured-panel:not([hidden])[role="tabpanel"] { animation: featured-in 260ms ease-out both; }
+  .featured-panel + .featured-panel:not([role="tabpanel"]) { margin-top: 16px; }
+  @keyframes featured-in {
+    from { opacity: 0; transform: translateY(6px); }
+  }
+</style>

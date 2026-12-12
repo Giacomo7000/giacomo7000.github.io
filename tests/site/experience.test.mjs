@@ -23,14 +23,18 @@ for (const prefix of ['', 'it/']) {
     assert.ok(!certificate.includes('/assets/certifications/introduction-to-evals.webp'));
   });
 
-  test(`${language}: moved entries leave the project cards and Home still has three projects`, () => {
+  test(`${language}: moved entries stay out of projects and Home includes the six selected projects`, () => {
     const listing = html(`${prefix}projects`).split('class="grid grid-3"')[1];
     const home = html(prefix ? 'it' : '');
     for (const slug of migrated) {
       assert.ok(!listing.includes(`/projects/${slug}`));
       assert.ok(!home.includes(`/projects/${slug}`));
     }
-    assert.equal((home.match(/class="project-card /g) ?? []).length, 3);
+    const featured = [...home.matchAll(/id="panel-[^"]+"/g)];
+    assert.equal(featured.length, 6);
+    for (const project of ['silvia', 'pieno-fvg', 'nba-forecasting', 'bachelor-thesis-instagram-engagement', 'federated-learning-orchestration', 'netto']) {
+      assert.ok(home.includes(`id="panel-${project}"`));
+    }
   });
 
   test(`${language}: previous project URLs redirect to the correct language`, () => {
@@ -55,16 +59,17 @@ for (const prefix of ['', 'it/']) {
     const university = html(`${prefix}experience/driverless-path-planning`);
     assert.ok(university.includes(prefix ? 'non retribuita' : 'unpaid university team'));
     const internship = html(`${prefix}experience/thinking-flows`);
-    assert.ok(internship.includes(prefix ? 'Maggio 2019' : 'May 2019'));
+    assert.ok(internship.includes(prefix ? 'Maggio – giugno 2019' : 'May – June 2019'));
+    assert.ok(university.includes(prefix ? 'Luglio 2025 – aprile 2026' : 'July 2025 – April 2026'));
     assert.ok(internship.includes('Thinking Flows'));
     assert.ok(internship.includes('/assets/experience/thinking-flows.webp'));
   });
 
-  test(`${language}: navigation places Experience after About, with localized detail navigation`, () => {
+  test(`${language}: navigation places Experience and Fieldwork after About, with localized detail navigation`, () => {
     const detail = html(`${prefix}experience/applied-ai-work`);
     const nav = detail.match(/<div class="nav-links"[\s\S]*?<\/div>/)?.[0];
     const urls = [...nav.matchAll(/href="([^\"]+)"/g)].map(match => match[1]);
-    assert.deepEqual(urls, ['', 'about', 'experience', 'projects', 'archive', 'contact'].map(path => prefix ? `/it${path ? `/${path}` : ''}` : `/${path}`));
+    assert.deepEqual(urls, ['', 'about', 'experience', 'fieldwork', 'projects', 'archive', 'contact'].map(path => prefix ? `/it${path ? `/${path}` : ''}` : `/${path}`));
     assert.ok(detail.includes(`href="/${prefix}experience" aria-current="page"`));
     assert.ok(detail.includes(prefix ? '/experience/applied-ai-work?lang=en' : '/it/experience/applied-ai-work?lang=it'));
   });

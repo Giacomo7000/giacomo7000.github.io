@@ -1,4 +1,5 @@
 ---
+import BackToHomeSection from "@components/BackToHomeSection.astro";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import type { CollectionEntry } from "astro:content";
 import type { Lang } from "@data/site";
@@ -11,7 +12,7 @@ const data = certification.data;
 
 <BaseLayout lang={lang} title={localize(data.title, lang)} description={localize(data.summary, lang)} path={localizedPath(lang, `/experience/certifications/${certification.slug}`)} image={data.badge}>
   <article class="certification container">
-    <a class="button secondary back-link" href={localizedPath(lang, "/experience") + "#certifications"}>{t(lang, "backExperience")}</a>
+    <BackToHomeSection lang={lang} section="home-certifications" fallback={{ href: localizedPath(lang, "/experience") + "#certifications", label: t(lang, "backExperience") }} />
     <header class="certification-hero">
       <div class="certification-copy">
         <p class="eyebrow">{t(lang, "certifications")} · {data.issuer}</p>
@@ -27,8 +28,8 @@ const data = certification.data;
     </dl>
     <section class="verification" aria-labelledby="verification-title">
       <div>
-        <h2 id="verification-title">{lang === "it" ? "Una credenziale verificabile." : "A verifiable credential."}</h2>
-        <p>{lang === "it" ? "La pagina ufficiale di Claude Academy permette di verificare il badge rilasciato da Anthropic." : "The official Claude Academy page lets you verify the badge issued by Anthropic."}</p>
+        <h2 id="verification-title">{lang === "it" ? "Una credenziale verificabile." : "Verify this credential"}</h2>
+        <p>{lang === "it" ? "La pagina ufficiale di Claude Academy permette di verificare il badge rilasciato da Anthropic." : "Use Claude Academy’s verification page to confirm that Anthropic issued this badge."}</p>
       </div>
       <a class="button" href={data.verificationUrl} target="_blank" rel="noopener noreferrer">{t(lang, "verifyCertification")}</a>
     </section>
@@ -37,7 +38,6 @@ const data = certification.data;
 
 <style>
   .certification { padding-block: 42px 96px; }
-  .back-link { margin-bottom: 42px; }
   .certification-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
   .certification-copy { display: grid; gap: 22px; }
   .certification-copy .eyebrow { margin: 0; }

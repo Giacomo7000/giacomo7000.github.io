@@ -3,11 +3,11 @@ title:
   en: "IoT Face Recognition System"
   it: "Sistema IoT di riconoscimento facciale"
 subtitle:
-  en: "A Raspberry Pi system for local face-recognition processing and access-log management."
-  it: "Un sistema con Raspberry Pi per riconoscimento facciale locale e gestione dei log di accesso."
+  en: "On-device face recognition with a separate access log."
+  it: "Riconoscimento dei volti sul dispositivo e registro degli accessi su un computer separato."
 summary:
-  en: "A Bachelor IoT project using Raspberry Pi, PiCamera, local processing, socket communication, MySQL storage, encryption, and data visualization."
-  it: "Un progetto triennale IoT con Raspberry Pi, PiCamera, elaborazione locale, socket, storage MySQL, crittografia e visualizzazione dati."
+  en: "My team built a small prototype that recognised faces locally and logged confirmed visits on a separate computer."
+  it: "In un progetto di gruppo della triennale ho contribuito a sviluppare un prototipo che riconosce le persone in locale e registra gli accessi confermati."
 year: "July 2024"
 date: "2024-07"
 order: 600
@@ -25,24 +25,24 @@ sections:
       en: "Context"
       it: "Contesto"
     body:
-      en: "The project implemented a level-2 IoT architecture: a Raspberry Pi node handled image capture and face-recognition processing, while a PC server stored and displayed the access logs."
-      it: "Il progetto ha implementato un'architettura IoT di livello 2: un nodo Raspberry Pi gestiva acquisizione immagini e riconoscimento facciale, mentre un server PC salvava e mostrava i log di accesso."
+      en: "We split the system into two parts. A small device beside the camera captured images and recognised faces. A separate computer recorded and displayed visits."
+      it: "Abbiamo diviso il sistema in due parti. Il dispositivo accanto alla videocamera acquisiva le immagini e riconosceva i volti. Un computer separato conservava e mostrava il registro degli accessi."
   - title:
-      en: "Technical approach"
+      en: "Recognition and logging"
       it: "Approccio tecnico"
     body:
       en: |-
-        To reduce network traffic and keep the system practical, recognition was performed locally on the Raspberry Pi: no raw frames on the network, only the name of the identified person. Recognition is based on facial feature extraction (HOG) followed by a neural network that generates a 128-dimensional embedding for each face, then compares it with a database of known faces. To reduce false positives, the system requires 5 seconds of consecutive recognition before confirming an identity, ignores multiple people detected at the same time, and enforces a 30-second cooldown before registering the same person again.
+        The camera-side device processed images locally and sent only confirmed names to the server. It compared each face with a set of known faces and required a stable match before it logged a visit. It ignored frames with several faces and used a cooldown to avoid duplicates.
 
-        Data was encrypted with RSA before being sent through TCP sockets: the server generates a key pair and shares only the public key for encryption, keeping the private key to decrypt incoming data. Accesses were then saved in a MySQL database, with a composite primary key made of name and timestamp to guarantee uniqueness for each log.
+        We encrypted the messages in transit. Each log entry used the name and timestamp together as its unique identifier.
       it: |-
-        Per ridurre il traffico di rete e mantenere il sistema pratico, il riconoscimento veniva eseguito localmente sul Raspberry Pi, niente frame grezzi sulla rete, solo il nome della persona identificata. Il riconoscimento si basa su un'estrazione di feature facciali (HOG) seguita da una rete neurale che genera un embedding a 128 dimensioni per ogni volto, confrontato poi con un database di volti noti. Per ridurre falsi positivi, il sistema richiede 5 secondi di riconoscimento consecutivo prima di confermare un'identità, ignora più persone rilevate contemporaneamente, e impone un cooldown di 30 secondi prima di registrare di nuovo la stessa persona.
+        Le immagini venivano elaborate sul dispositivo, che trasmetteva soltanto i nomi confermati. Il sistema confrontava ogni volto con quelli conosciuti, richiedeva un riscontro stabile nel tempo, ignorava le inquadrature con più persone e attendeva prima di registrare di nuovo la stessa persona.
 
-        I dati venivano cifrati con RSA prima dell'invio tramite socket TCP: il server genera una coppia di chiavi e condivide solo quella pubblica per la cifratura, mantenendo quella privata per decifrare in arrivo. Gli accessi venivano poi salvati in un database MySQL, con una chiave primaria composta da nome e timestamp per garantire l'unicità di ogni log.
+        I messaggi viaggiavano cifrati. Il nome e l’ora, insieme, identificavano ogni voce del registro.
   - title:
-      en: "Learning"
+      en: "What we learned"
       it: "Apprendimento"
     body:
-      en: "An attempt to use Grafana for real-time visualization did not succeed because of database integration difficulties. We documented it openly instead of hiding it, and moved to notebook-based visualization with Matplotlib and Seaborn. The project also made us reflect on the real limits of the system: recognition based on 2D images can be fooled by a simple photo, a problem that would require a depth sensor (for example LiDAR) to be solved in a real security context."
-      it: "Un tentativo di usare Grafana per la visualizzazione in tempo reale non è andato a buon fine per difficoltà di integrazione col database, l'abbiamo documentato apertamente invece di nasconderlo, e siamo passati a una visualizzazione via notebook con Matplotlib e Seaborn. Il progetto ci ha anche fatto riflettere sui limiti reali del sistema: un riconoscimento basato su immagini 2D può essere ingannato da una semplice foto, un problema che richiederebbe un sensore di profondità (es. LiDAR) per essere risolto in un contesto di sicurezza reale."
+      en: "We planned a live dashboard but ran into database integration problems, so we switched to offline charts. The project also exposed the limits of relying on flat images to confirm identity. A real access-control system would need a way to verify that a person is physically present."
+      it: "Avevamo previsto un pannello in tempo reale, ma le difficoltà di integrazione ci hanno portato a preparare grafici da consultare a posteriori. Il progetto ha anche mostrato il limite di usare immagini bidimensionali per confermare un’identità. Un sistema di controllo accessi reale dovrebbe verificare la presenza fisica della persona."
 ---

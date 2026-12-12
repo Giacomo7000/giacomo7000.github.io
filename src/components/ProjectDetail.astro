@@ -1,4 +1,5 @@
 ---
+import BackToHomeSection from "@components/BackToHomeSection.astro";
 import type { CollectionEntry } from "astro:content";
 import type { Lang } from "@data/site";
 import { localize, localizedPath, t } from "@lib/i18n";
@@ -8,19 +9,27 @@ const { project, lang } = Astro.props as { project: CollectionEntry<"projects"> 
 const experience = project.collection === "experiences" ? project : undefined;
 const displayDate = experience ? localize(experience.data.period, lang) : formatProjectDate(project.data, lang);
 const sectionPath = experience ? "/experience" : "/projects";
-const detailCover = project.data.detailCover || project.data.cover;
+const { cover, detailCover, detailCoverAlt } = project.data;
+const heroImage = detailCover || cover;
 const sectionParagraphs = (body: string) => body.split(/\n\s*\n/).map((paragraph) => paragraph.trim()).filter(Boolean);
 ---
 
 <article class:list={["detail", "container", { "work-overview": project.slug === "applied-ai-work" }]}>
-  <a class="back-link" href={localizedPath(lang, sectionPath)}>{t(lang, experience ? "backExperience" : "backProjects")}</a>
+  <BackToHomeSection lang={lang} section={experience ? "experience" : "projects"} fallback={{ href: localizedPath(lang, sectionPath), label: t(lang, experience ? "backExperience" : "backProjects") }} />
   <header class="detail-hero reveal">
     <div>
       <p class="eyebrow">{experience ? localize(experience.data.organization, lang) : localize(project.data.status, lang)} · {displayDate}</p>
       <h1>{localize(project.data.title, lang)}</h1>
       <p class="lead">{localize(project.data.subtitle, lang)}</p>
     </div>
-    {detailCover && <img class:list={[!project.data.detailCover && project.data.coverFit === "logo" && "logo-cover", project.data.detailCover && "screenshot-cover"]} src={detailCover} alt={project.data.detailCoverAlt ? localize(project.data.detailCoverAlt, lang) : ""} loading="eager" />}
+    {heroImage && (
+      <img
+        class:list={[detailCover ? "screenshot-cover" : project.data.coverFit === "logo" && "logo-cover"]}
+        src={heroImage}
+        alt={detailCover && detailCoverAlt ? localize(detailCoverAlt, lang) : ""}
+        loading="eager"
+      />
+    )}
   </header>
   <dl class="facts card reveal">
     <div><dt>{t(lang, "role")}</dt><dd>{localize(project.data.role, lang)}</dd></div>
@@ -41,14 +50,6 @@ const sectionParagraphs = (body: string) => body.split(/\n\s*\n/).map((paragraph
       </div>
     ))}
   </section>
-  {project.data.technologies.length > 0 && (
-    <section class="content-block reveal">
-      <h2>{t(lang, "technologies")}</h2>
-      <div class="tag-row">
-        {project.data.technologies.map((tech) => <span class="tag">{tech}</span>)}
-      </div>
-    </section>
-  )}
   {project.data.links.length > 0 && (
     <section class="content-block reveal">
       <h2>{t(lang, "links")}</h2>
@@ -62,35 +63,6 @@ const sectionParagraphs = (body: string) => body.split(/\n\s*\n/).map((paragraph
 <style>
   .detail {
     padding: 42px 0 96px;
-  }
-
-  .back-link {
-    display: inline-flex;
-    align-items: center;
-    width: fit-content;
-    margin-bottom: 34px;
-    border: 1px solid color-mix(in srgb, var(--line) 86%, var(--text) 14%);
-    border-radius: var(--radius);
-    background: color-mix(in srgb, var(--surface) 70%, transparent);
-    color: var(--muted);
-    padding: 9px 13px;
-    font-size: 0.86rem;
-    font-weight: 800;
-    line-height: 1;
-    text-decoration: none;
-    transition: border-color var(--transition), background var(--transition), color var(--transition), transform var(--transition);
-  }
-
-  .back-link:hover {
-    border-color: color-mix(in srgb, var(--accent) 48%, var(--line));
-    background: color-mix(in srgb, var(--accent) 8%, var(--surface));
-    color: var(--text);
-    transform: translateY(-1px);
-  }
-
-  .back-link:focus-visible {
-    outline: 2px solid color-mix(in srgb, var(--accent) 62%, transparent);
-    outline-offset: 3px;
   }
 
   .detail-hero {
@@ -166,8 +138,10 @@ const sectionParagraphs = (body: string) => body.split(/\n\s*\n/).map((paragraph
   }
 
   .detail-body {
-    max-width: 860px;
+    max-width: 72ch;
+    row-gap: clamp(24px, 3.6vw, 46px);
   }
+  .detail-body > .content-block { margin-top: 0; }
 
   .content-block {
     margin-top: 34px;

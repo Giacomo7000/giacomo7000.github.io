@@ -34,7 +34,17 @@ const portfolioSchema = z.object({
     })).default([])
 });
 
-const projects = defineCollection({ type: "content", schema: portfolioSchema });
+const projects = defineCollection({
+  type: "content",
+  schema: portfolioSchema.extend({
+    spotlight: z.object({
+      order: z.number(),
+      title: localizedString.optional(),
+      caption: localizedString,
+      description: localizedString
+    }).optional()
+  })
+});
 
 const experiences = defineCollection({
   type: "content",
@@ -69,6 +79,12 @@ const archive = defineCollection({
     summary: localizedString,
     date: z.string(),
     dateLabel: localizedString.optional(),
+    contribution: z.object({
+      order: z.number(),
+      title: localizedString,
+      context: localizedString,
+      description: localizedString
+    }).optional(),
     location: z.union([z.string(), localizedString]).optional(),
     order: z.number(),
     cover: z.string().optional(),

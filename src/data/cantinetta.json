@@ -102,7 +102,7 @@
       },
       "photoNote": {
         "it": "Fotografia del modello esatto con licenza di riutilizzo non ancora verificata.",
-        "en": "A reusable photograph of the exact model has not yet been verified."
+        "en": "I’m still looking for a photo of this exact model that I can use here."
       },
       "order": 1
     },
@@ -150,7 +150,7 @@
       },
       "photoNote": {
         "it": "Fotografia del modello esatto con licenza di riutilizzo non ancora verificata.",
-        "en": "A reusable photograph of the exact model has not yet been verified."
+        "en": "I’m still looking for a photo of this exact model that I can use here."
       },
       "order": 2
     },
@@ -201,7 +201,7 @@
       },
       "photoNote": {
         "it": "Fotografia del modello esatto con licenza di riutilizzo non ancora verificata.",
-        "en": "A reusable photograph of the exact model has not yet been verified."
+        "en": "I’m still looking for a photo of this exact model that I can use here."
       },
       "order": 3
     },
@@ -229,7 +229,7 @@
       ],
       "confirmation": {
         "it": "Revisione e anno dell’esemplare da confermare; data riferita al debutto della famiglia.",
-        "en": "Revision and unit year need confirmation; the date marks the family’s introduction."
+        "en": "The date is when the iBook G4 first launched. I still need to check the revision and year of this particular unit."
       },
       "photo": {
         "src": "/assets/cantinetta/ibook-g4.webp",
@@ -252,7 +252,7 @@
       },
       "photoNote": {
         "it": "Fotografia pulita del modello da 12″ con licenza di riutilizzo non ancora verificata.",
-        "en": "A clean, reusable photograph of the 12-inch model has not yet been verified."
+        "en": "I’m still looking for a photo of the 12-inch model that I can use here."
       },
       "order": 4
     },
@@ -260,17 +260,17 @@
       "id": "apple-remote",
       "name": {
         "it": "Apple Remote (alluminio, infrarossi)",
-        "en": "Apple Remote (aluminum, infrared)"
+        "en": "Apple Remote (aluminium, infrared)"
       },
       "room": "accessories",
       "introduced": "2009-10",
       "highlights": {
         "it": "Alluminio · Infrarossi",
-        "en": "Aluminum · Infrared"
+        "en": "Aluminium · Infrared"
       },
       "description": {
         "it": "Introdotto nell’ottobre 2009, Apple Remote in alluminio sostituiva il precedente telecomando bianco con un corpo più lungo e una nuova disposizione dei comandi. Il controllo a infrarossi permetteva di gestire riproduzione e navigazione sui prodotti Apple compatibili dotati di ricevitore. Il tasto di riproduzione e pausa era separato dal comando circolare, rendendo le azioni più riconoscibili al tatto. È il telecomando della fase precedente ai Siri Remote: non include microfono, superficie touch o connessione Bluetooth.",
-        "en": "Introduced in October 2009, the aluminum Apple Remote replaced the earlier white remote with a longer body and a revised control layout. Infrared communication handled playback and navigation on compatible Apple products equipped with a receiver. A separate play/pause button distinguished that action from the circular navigation control, making the buttons easier to recognize by touch. It belongs to the period before Siri Remote: it has no microphone, touch surface or Bluetooth connection."
+        "en": "Introduced in October 2009, the aluminium Apple Remote replaced the earlier white remote with a longer body and a revised control layout. Infrared communication handled playback and navigation on compatible Apple products equipped with a receiver. A separate play/pause button distinguished that action from the circular navigation control, making the buttons easier to recognize by touch. It belongs to the period before Siri Remote: it has no microphone, touch surface or Bluetooth connection."
       },
       "sources": [
         {
@@ -304,7 +304,7 @@
       },
       "photoNote": {
         "it": "Fotografia del modello esatto con licenza di riutilizzo non ancora verificata.",
-        "en": "A reusable photograph of the exact model has not yet been verified."
+        "en": "I’m still looking for a photo of this exact model that I can use here."
       },
       "order": 5
     },
@@ -352,7 +352,7 @@
       },
       "photoNote": {
         "it": "Fotografia del modello esatto con licenza di riutilizzo non ancora verificata.",
-        "en": "A reusable photograph of the exact model has not yet been verified."
+        "en": "I’m still looking for a photo of this exact model that I can use here."
       },
       "order": 6
     },
@@ -380,7 +380,7 @@
       ],
       "confirmation": {
         "it": "Processore, GPU e memoria dell’esemplare da confermare.",
-        "en": "The unit’s processor, GPU and memory remain unconfirmed."
+        "en": "I still need to check which processor, graphics hardware and memory this particular iMac has."
       },
       "photo": {
         "src": "/assets/cantinetta/imac-24-2009.webp",
@@ -451,7 +451,7 @@
       },
       "photoNote": {
         "it": "Fotografia del modello esatto con licenza di riutilizzo non ancora verificata.",
-        "en": "A reusable photograph of the exact model has not yet been verified."
+        "en": "I’m still looking for a photo of this exact model that I can use here."
       },
       "order": 8
     },
@@ -499,7 +499,7 @@
       },
       "photoNote": {
         "it": "Fotografia del modello esatto con licenza di riutilizzo non ancora verificata.",
-        "en": "A reusable photograph of the exact model has not yet been verified."
+        "en": "I’m still looking for a photo of this exact model that I can use here."
       },
       "order": 9
     },
@@ -517,7 +517,7 @@
       },
       "description": {
         "it": "Presentato nel settembre 2010, il sesto iPod nano sostituiva la ghiera cliccabile con un piccolo display Multi-Touch quadrato. La clip posteriore permetteva di fissarlo agli abiti; radio FM e funzioni legate all'ascolto restavano parte dell'esperienza. Rispetto alla quinta generazione cambiavano radicalmente forma e modalità d'uso, rinunciando alla videocamera del modello precedente. È una fase particolare dell'iPod: compatto e indossabile, anticipava alcuni gesti da polso senza essere ancora un Apple Watch né un dispositivo con applicazioni di terze parti.",
-        "en": "Introduced in September 2010, the sixth iPod nano replaced the click wheel with a small square Multi-Touch display. A rear clip attached it to clothing, while FM radio and music-focused features remained central. Compared with the fifth generation, its shape and interaction changed dramatically, and the previous model's video camera disappeared. It represents an unusual period in iPod history: compact and wearable, suggesting wrist-based interactions without yet being an Apple Watch or a platform for third-party applications."
+        "en": "Introduced in September 2010, the sixth iPod nano replaced the click wheel with a small square Multi-Touch display. A rear clip attached it to clothing, while FM radio and music-focused features remained central. Compared with the fifth generation, its shape and interaction changed dramatically, and the previous model's video camera disappeared. Its size and built-in clip made it a wearable iPod, well before Apple made a watch of its own."
       },
       "sources": [
         {
@@ -547,7 +547,7 @@
       },
       "photoNote": {
         "it": "Fotografia del modello esatto con licenza di riutilizzo non ancora verificata.",
-        "en": "A reusable photograph of the exact model has not yet been verified."
+        "en": "I’m still looking for a photo of this exact model that I can use here."
       },
       "order": 10
     },
@@ -565,7 +565,7 @@
       },
       "description": {
         "it": "Presentato nell'ottobre 2011, iPhone 4S manteneva l'involucro del 4 ma aggiornava la piattaforma con il chip dual-core A5, una fotocamera da 8 megapixel e video a 1080p. La novità più riconoscibile era Siri, inizialmente in beta: il telefono poteva rispondere a richieste formulate a voce. Il lancio coincideva con iOS 5 e iCloud. È un esempio della strategia degli aggiornamenti “S”, in cui un'estetica familiare nascondeva cambiamenti importanti nelle funzioni e nei servizi.",
-        "en": "Introduced in October 2011, iPhone 4S kept the iPhone 4's enclosure but updated the platform with the dual-core A5 chip, an 8-megapixel camera and 1080p video. Its most recognisable addition was Siri, initially in beta, which let users make requests through speech. The launch also brought iOS 5 and iCloud. It illustrates the role of Apple's “S” updates: a familiar exterior could conceal significant changes in capabilities, software and connected services."
+        "en": "Introduced in October 2011, iPhone 4S kept the iPhone 4's enclosure but updated the platform with the dual-core A5 chip, an 8-megapixel camera and 1080p video. Its best-known addition was Siri. It launched in beta and took requests by voice. The launch also brought iOS 5 and iCloud. It illustrates the role of Apple's “S” updates: a familiar exterior could conceal significant changes in capabilities, software and connected services."
       },
       "sources": [
         {
@@ -595,7 +595,7 @@
       },
       "photoNote": {
         "it": "Fotografia del modello esatto con licenza di riutilizzo non ancora verificata.",
-        "en": "A reusable photograph of the exact model has not yet been verified."
+        "en": "I’m still looking for a photo of this exact model that I can use here."
       },
       "order": 11
     },
@@ -694,7 +694,7 @@
       },
       "photoNote": {
         "it": "Fotografia del modello esatto con licenza di riutilizzo non ancora verificata.",
-        "en": "A reusable photograph of the exact model has not yet been verified."
+        "en": "I’m still looking for a photo of this exact model that I can use here."
       },
       "order": 13
     },
@@ -772,7 +772,7 @@
       },
       "photoNote": {
         "it": "Fotografia del modello esatto con licenza di riutilizzo non ancora verificata.",
-        "en": "A reusable photograph of the exact model has not yet been verified."
+        "en": "I’m still looking for a photo of this exact model that I can use here."
       },
       "order": 15
     },
@@ -820,7 +820,7 @@
       },
       "photoNote": {
         "it": "Fotografia del modello esatto con licenza di riutilizzo non ancora verificata.",
-        "en": "A reusable photograph of the exact model has not yet been verified."
+        "en": "I’m still looking for a photo of this exact model that I can use here."
       },
       "order": 16
     },
@@ -868,7 +868,7 @@
       },
       "photoNote": {
         "it": "Fotografia del modello esatto con licenza di riutilizzo non ancora verificata.",
-        "en": "A reusable photograph of the exact model has not yet been verified."
+        "en": "I’m still looking for a photo of this exact model that I can use here."
       },
       "order": 17
     },
@@ -919,7 +919,7 @@
       },
       "photoNote": {
         "it": "Fotografia del modello esatto con licenza di riutilizzo non ancora verificata.",
-        "en": "A reusable photograph of the exact model has not yet been verified."
+        "en": "I’m still looking for a photo of this exact model that I can use here."
       },
       "order": 18
     },
@@ -967,7 +967,7 @@
       },
       "photoNote": {
         "it": "Fotografia del modello esatto con licenza di riutilizzo non ancora verificata.",
-        "en": "A reusable photograph of the exact model has not yet been verified."
+        "en": "I’m still looking for a photo of this exact model that I can use here."
       },
       "order": 19
     },
@@ -1015,7 +1015,7 @@
       },
       "photoNote": {
         "it": "Fotografia del modello esatto con licenza di riutilizzo non ancora verificata.",
-        "en": "A reusable photograph of the exact model has not yet been verified."
+        "en": "I’m still looking for a photo of this exact model that I can use here."
       },
       "order": 20
     },
@@ -1063,7 +1063,7 @@
       },
       "photoNote": {
         "it": "Fotografia del modello esatto con licenza di riutilizzo non ancora verificata.",
-        "en": "A reusable photograph of the exact model has not yet been verified."
+        "en": "I’m still looking for a photo of this exact model that I can use here."
       },
       "order": 21
     },
@@ -1111,7 +1111,7 @@
       },
       "photoNote": {
         "it": "Fotografia del modello esatto con licenza di riutilizzo non ancora verificata.",
-        "en": "A reusable photograph of the exact model has not yet been verified."
+        "en": "I’m still looking for a photo of this exact model that I can use here."
       },
       "order": 22
     },
@@ -1159,7 +1159,7 @@
       },
       "photoNote": {
         "it": "Fotografia riutilizzabile del modello Retina Intel 2020 non ancora verificata.",
-        "en": "A reusable photograph of the 2020 Intel Retina model has not yet been verified."
+        "en": "I’m still looking for a photo of the 2020 Intel Retina model that I can use here."
       },
       "order": 23
     },
@@ -1207,7 +1207,7 @@
       },
       "photoNote": {
         "it": "Fotografia del modello esatto con licenza di riutilizzo non ancora verificata.",
-        "en": "A reusable photograph of the exact model has not yet been verified."
+        "en": "I’m still looking for a photo of this exact model that I can use here."
       },
       "order": 24
     },
@@ -1303,7 +1303,7 @@
       },
       "photoNote": {
         "it": "Fotografia del modello esatto con licenza di riutilizzo non ancora verificata.",
-        "en": "A reusable photograph of the exact model has not yet been verified."
+        "en": "I’m still looking for a photo of this exact model that I can use here."
       },
       "order": 26
     },
@@ -1351,7 +1351,7 @@
       },
       "photoNote": {
         "it": "Fotografia del modello esatto con licenza di riutilizzo non ancora verificata.",
-        "en": "A reusable photograph of the exact model has not yet been verified."
+        "en": "I’m still looking for a photo of this exact model that I can use here."
       },
       "order": 27
     },
@@ -1379,7 +1379,7 @@
       ],
       "confirmation": {
         "it": "Variante GPS o GPS + Cellular dell’esemplare da confermare. La fotografia mostra la versione GPS + Cellular.",
-        "en": "The unit’s GPS or GPS + Cellular variant needs confirmation. The photograph shows the GPS + Cellular version."
+        "en": "The photo shows the GPS + Cellular model. I still need to check which version is in my collection."
       },
       "photo": {
         "src": "/assets/cantinetta/watch-se-2.webp",
@@ -1402,7 +1402,7 @@
       },
       "photoNote": {
         "it": "Fotografia del modello esatto con licenza di riutilizzo non ancora verificata.",
-        "en": "A reusable photograph of the exact model has not yet been verified."
+        "en": "I’m still looking for a photo of this exact model that I can use here."
       },
       "order": 28
     },
@@ -1450,7 +1450,7 @@
       },
       "photoNote": {
         "it": "Fotografia del modello esatto con licenza di riutilizzo non ancora verificata.",
-        "en": "A reusable photograph of the exact model has not yet been verified."
+        "en": "I’m still looking for a photo of this exact model that I can use here."
       },
       "order": 29
     },
@@ -1498,7 +1498,7 @@
       },
       "photoNote": {
         "it": "Fotografia del modello esatto con licenza di riutilizzo non ancora verificata.",
-        "en": "A reusable photograph of the exact model has not yet been verified."
+        "en": "I’m still looking for a photo of this exact model that I can use here."
       },
       "order": 30
     },
@@ -1516,7 +1516,7 @@
       },
       "description": {
         "it": "Gli EarPods USB-C portano il design degli auricolari cablati Apple sui dispositivi con questa porta, nella transizione del 2023. Conservano la forma aperta e il telecomando sul cavo per volume, riproduzione e chiamate. La differenza rispetto alle versioni Lightning e jack è il connettore: USB-C consente l'ascolto cablato sui dispositivi compatibili senza passare da un adattatore Lightning. Rappresentano una scelta pratica per ascoltare e usare il microfono senza ricaricare auricolari o custodia, all'interno di un ecosistema sempre più orientato a USB-C.",
-        "en": "USB-C EarPods brought Apple's wired earbud design to devices with this connector during the 2023 transition. They retained the open fit and inline remote for volume, playback and calls. The change from the Lightning and headphone-jack versions was the connector: USB-C enabled wired listening on compatible devices without a Lightning adapter. They represented a practical option for audio and microphone use without charging earbuds or a case, within an ecosystem increasingly centered on USB-C."
+        "en": "USB-C EarPods brought Apple's wired earbud design to devices with this connector during the 2023 transition. They retained the open fit and inline remote for volume, playback and calls. The change from the Lightning and headphone-jack versions was the connector: USB-C enabled wired listening on compatible devices without a Lightning adapter. They represented a practical option for audio and microphone use without charging earbuds or a case, within an ecosystem increasingly centred on USB-C."
       },
       "sources": [
         {
@@ -1624,7 +1624,7 @@
       "photo": null,
       "photoNote": {
         "it": "Fotografia verificata della seconda generazione non ancora disponibile.",
-        "en": "A verified photograph of the second generation is not yet available."
+        "en": "I’m still looking for a verified photo of the second-generation model."
       },
       "order": 33
     },
@@ -1672,7 +1672,7 @@
       },
       "photoNote": {
         "it": "Fotografia del modello esatto con licenza di riutilizzo non ancora verificata.",
-        "en": "A reusable photograph of the exact model has not yet been verified."
+        "en": "I’m still looking for a photo of this exact model that I can use here."
       },
       "order": 34
     }

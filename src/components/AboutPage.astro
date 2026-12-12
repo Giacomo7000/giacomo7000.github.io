@@ -1,4 +1,5 @@
 ---
+import BackToHomeSection from "@components/BackToHomeSection.astro";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import Button from "@components/Button.astro";
 import Timeline from "@components/Timeline.astro";
@@ -12,6 +13,7 @@ const copy = about[lang];
 
 <BaseLayout lang={lang} title={copy.title} path={localizedPath(lang, "/about")} description={copy.description}>
   <section class="about-hero container" aria-labelledby="about-title">
+    <BackToHomeSection lang={lang} section="about" />
     <p class="eyebrow">{copy.title}</p>
     <div class="intro-grid">
       <h1 id="about-title">{copy.headline[0]} <span>{copy.headline[1]}</span></h1>
@@ -88,9 +90,6 @@ const copy = about[lang];
             </div>
             <h3>{interest.title}</h3>
             <p>{interest.body}</p>
-            <ul class="interest-tags" role="list">
-              {interest.tags.map((tag) => <li>{tag}</li>)}
-            </ul>
           </article>
         ))}
       </div>
@@ -103,6 +102,7 @@ const copy = about[lang];
 </BaseLayout>
 
 <style>
+  #journey-title { scroll-margin-top: 145px; }
   .about-hero { padding-block: clamp(52px, 7vw, 88px) 0; }
   .about-hero > .eyebrow { margin-bottom: 26px; }
   .intro-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr); align-items: end; gap: clamp(32px, 5vw, 72px); }
@@ -140,8 +140,6 @@ const copy = about[lang];
   .interest-top svg { flex-shrink: 0; width: 32px; height: 32px; color: var(--accent); }
   .interest h3 { font-family: var(--font-serif); font-size: clamp(1.65rem, 2.5vw, 2.25rem); font-weight: 620; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 18px; text-wrap: balance; }
   .interest > p { margin-bottom: 28px; }
-  .interest-tags { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: auto 0 0; padding: 0; list-style: none; }
-  .interest-tags li { color: var(--accent); font-size: 0.76rem; }
   .next-step { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-top: 48px; }
   .next-step h3 { margin-bottom: 8px; font-size: 1.2rem; }
   .link-arrow { margin-left: 12px; }

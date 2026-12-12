@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "@layouts/BaseLayout.astro";
+import BackToHomeSection from "@components/BackToHomeSection.astro";
 import SectionHeading from "@components/SectionHeading.astro";
 import ProjectCard from "@components/ProjectCard.astro";
 import Search from "@components/Search.astro";
@@ -10,8 +11,9 @@ const projects = await getProjects();
 const searchItems = await getSearchItems();
 ---
 
-<BaseLayout lang={lang} title="Progetti" path="/it/projects" description="Progetti di Giacomo Mariuzza tra AI applicata, software, universita' e prototipi personali.">
+<BaseLayout lang={lang} title="Progetti" path="/it/projects" description="Progetti di Giacomo Mariuzza tra AI applicata, software, università e prototipi personali.">
   <section class="page-hero container">
+    <BackToHomeSection lang={lang} section="projects" />
     <SectionHeading eyebrow="Progetti" title="Progetti su cui ho messo mano." lead="AI applicata, software, automazioni e interfacce: una raccolta di lavori che mostrano cosa ho costruito, testato e migliorato nel tempo." />
     <Search items={searchItems} lang={lang} />
     <div class="grid grid-3">
@@ -22,6 +24,6 @@ const searchItems = await getSearchItems();
 
 <style>
   .page-hero {
-    padding: 82px 0 96px;
+    padding: clamp(32px, 5vw, 64px) 0 96px;
   }
 </style>

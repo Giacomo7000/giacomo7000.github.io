@@ -1,15 +1,16 @@
 export const site = {
   name: "Giacomo Mariuzza",
+  headlineRole: "AI Solutions Consultant",
   role: {
     en: "AI Solutions Consultant | AI Developer",
     it: "AI Solutions Consultant | AI Developer"
   },
   tagline: {
-    en: "AI development, solutions consulting, and thoughtful software.",
+    en: "AI development, technical consulting and software design.",
     it: "Sviluppo AI, consulenza tecnica e software curato."
   },
   description: {
-    en: "AI software development and solutions consulting: turning business needs into practical, thoughtfully designed software.",
+    en: "Giacomo Mariuzza helps teams decide where AI can help and builds software around what their users need.",
     it: "Sviluppo software AI e consulenza sulle soluzioni: dalle esigenze aziendali a software concreti e curati nei dettagli."
   },
   email: "giacomo.mariuzza@outlook.it",
@@ -27,6 +28,7 @@ export const navItems = [
   { href: "/", key: "home" },
   { href: "/about", key: "about" },
   { href: "/experience", key: "experience" },
+  { href: "/fieldwork", key: "contributions" },
   { href: "/projects", key: "projects" },
   { href: "/archive", key: "archive" },
   { href: "/contact", key: "contact" }

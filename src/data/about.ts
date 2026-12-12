@@ -28,42 +28,42 @@ export const about = {
     focus: "Gli interessi",
     focusTitle: "Quello che mi fa sperimentare.",
     interests: [
-      { label: "Intelligenza artificiale", title: "AI applicata. Anche in locale.", body: "Dalle automazioni all’analisi di dati, documenti e immagini, fino alle interfacce conversazionali. Mi interessa soprattutto integrare i Local LLM: modelli linguistici che possono funzionare direttamente in locale.", tags: ["Local LLM", "Automazione", "Sistemi AI"] },
-      { label: "Product design", title: "La cura dell’esperienza.", body: "Interfacce essenziali, dettagli curati e interazioni fluide, soprattutto in ambiente iOS. Per me, l’eleganza di un software passa anche da quanto risulta naturale usarlo.", tags: ["iOS", "Interfacce", "Esperienza utente"] }
+      { label: "Intelligenza artificiale", title: "AI applicata. Anche in locale.", body: "Dalle automazioni all’analisi di dati, documenti e immagini, fino alle interfacce conversazionali. Mi interessa soprattutto integrare i Local LLM: modelli linguistici che possono funzionare direttamente in locale." },
+      { label: "Product design", title: "La cura dell’esperienza.", body: "Interfacce essenziali, dettagli curati e interazioni fluide, soprattutto in ambiente iOS. Per me, l’eleganza di un software passa anche da quanto risulta naturale usarlo." }
     ],
     next: "Dalle idee ai progetti.",
     nextIntro: "Il mio modo di lavorare, messo in pratica."
   },
   en: {
     title: "About",
-    description: `The background, approach, and interests of Giacomo Mariuzza, ${site.role.en}.`,
-    headline: ["I started by loving technology.", "I kept going by building it."],
-    introduction: "I’m Giacomo Mariuzza. My work combines AI development and solutions consulting: I build software, understand client needs, and collaborate with technical teams to turn complex challenges into practical AI-powered solutions.",
-    belief: "I like ideas that become useful tools. And the details that make those tools feel simple to use.",
+    description: `Get to know Giacomo Mariuzza, his background in AI development and his approach to technical consulting.`,
+    headline: ["I’ve always been curious about technology.", "Now I build with it."],
+    introduction: "I’m Giacomo Mariuzza. I help clients work out where AI can solve a problem, then work with developers to design and build the software.",
+    belief: "I enjoy turning a good idea into a tool people can use. The small details often make the biggest difference.",
     now: "Right now",
     work: "Work",
     study: "Study",
     workDetail: site.role.en,
-    studyDetail: "Master’s · double degree with Klagenfurt",
+    studyDetail: "Master’s · dual degree with the University of Klagenfurt",
     journey: "Journey",
-    journeyTitle: "From curiosity to practice.",
-    journeyIntro: "Apple helped spark my interest in computer science: the way technology, design, and user experience come together as one. I try to bring that same attention to the experience into my own work.",
-    timelineOrder: "From the present to the beginning",
+    journeyTitle: "How I got here",
+    journeyIntro: "Apple first got me interested in computing. I liked how much care went into making sophisticated products feel simple to use. That’s something I try to bring to my own work.",
+    timelineOrder: "Most recent first",
     method: "Approach",
     methodTitle: "Understand. Build. Improve.",
-    methodIntro: "I like putting ideas to the test, understanding their limits, and turning them into something useful.",
+    methodIntro: "I try ideas early to see where they work, where they break and what would make them more useful.",
     principles: [
-      { title: "Clarity", body: "I start with people and their needs. I clarify requirements, constraints, and next steps before choosing the technology." },
-      { title: "Practicality", body: "I turn ideas into a demo, a prototype, or a tool early on. Something tangible that we can test, evaluate, and improve together." },
-      { title: "Curiosity", body: "I keep studying and experimenting across AI, cybersecurity, and design, looking for connections that can find a real application." }
+      { title: "Clarity", body: "I start by talking to the people who will use the tool. We agree on what it needs to do, what might get in the way and what to try first." },
+      { title: "Practicality", body: "I build a demo or prototype early so the team has something concrete to try and improve together." },
+      { title: "Curiosity", body: "I keep experimenting with AI, cybersecurity and design to see where ideas from one field can solve a problem in another." }
     ],
     focus: "Interests",
-    focusTitle: "What keeps me experimenting.",
+    focusTitle: "What I like to explore",
     interests: [
-      { label: "Artificial intelligence", title: "Applied AI. Local, too.", body: "From automation to data, document, and image analysis, through to conversational interfaces. I’m particularly interested in integrating Local LLMs: language models that can run directly on local hardware.", tags: ["Local LLMs", "Automation", "AI systems"] },
-      { label: "Product design", title: "Care for the experience.", body: "Essential interfaces, thoughtful details, and fluid interactions, especially on iOS. To me, the elegance of software also comes from how natural it feels to use.", tags: ["iOS", "Interfaces", "User experience"] }
+      { label: "Artificial intelligence", title: "AI that can run on your device", body: "I’m interested in making AI useful for tasks such as analysing documents and images or automating routine work. I’m especially drawn to language models that run on your own device." },
+      { label: "Product design", title: "Software that feels natural to use", body: "I like uncluttered interfaces and responsive interactions, especially on iPhone. A well-designed app makes the next step feel obvious." }
     ],
-    next: "From ideas to projects.",
-    nextIntro: "My way of working, put into practice."
+    next: "See what I’ve built",
+    nextIntro: "Explore the projects where I’ve put this approach into practice."
   }
 };

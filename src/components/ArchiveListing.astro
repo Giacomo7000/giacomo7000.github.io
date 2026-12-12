@@ -1,0 +1,53 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import SectionHeading from "@components/SectionHeading.astro";
+import ArchiveCard from "@components/ArchiveCard.astro";
+import BackToHomeSection from "@components/BackToHomeSection.astro";
+import Search from "@components/Search.astro";
+import { archiveSearchItem, getArchiveListings } from "@lib/content";
+import { localizedPath, t } from "@lib/i18n";
+import type { Lang } from "@data/site";
+
+const { lang, fieldwork = false } = Astro.props as { lang: Lang; fieldwork?: boolean };
+const listings = await getArchiveListings();
+const entries = fieldwork ? listings.fieldwork : listings.events;
+const label = t(lang, fieldwork ? "contributions" : "archive");
+const copy = fieldwork ? {
+  it: {
+    title: "Hackathon, interventi e approfondimenti",
+    lead: "Gli hackathon a cui ho partecipato, i miei interventi e gli approfondimenti che ho scritto.",
+    placeholder: "Cerca tra hackathon, interventi e note tecniche"
+  },
+  en: {
+    title: "Hackathons, talks and technical notes",
+    lead: "Hackathons I took part in, talks I gave and research notes I wrote.",
+    placeholder: "Search hackathons, talks and technical notes"
+  }
+}[lang] : {
+  it: {
+    title: "Conferenze e incontri",
+    lead: "Appunti e riflessioni dagli eventi a cui ho assistito.",
+    placeholder: "Cerca tra conferenze e incontri"
+  },
+  en: {
+    title: "Conferences and events",
+    lead: "What I took away from the events I attended.",
+    placeholder: "Search conferences and events"
+  }
+}[lang];
+---
+
+<BaseLayout lang={lang} title={label} path={localizedPath(lang, fieldwork ? "/fieldwork" : "/archive")} description={copy.lead}>
+  <section class="page-hero container">
+    <BackToHomeSection lang={lang} section={fieldwork ? "contributions" : "archive"} />
+    <SectionHeading eyebrow={label} title={copy.title} lead={copy.lead} />
+    <Search items={entries.map(archiveSearchItem)} lang={lang} placeholder={copy.placeholder} />
+    <div class="grid grid-3">
+      {entries.map((entry) => <ArchiveCard entry={entry} lang={lang} highlight={fieldwork} />)}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero { padding: clamp(32px, 5vw, 64px) 0 96px; }
+</style>

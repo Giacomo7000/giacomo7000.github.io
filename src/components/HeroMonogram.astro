@@ -1,0 +1,115 @@
+---
+import GMLogo from "./GMLogo.astro";
+
+// Centerlines sampled from the original monogram on a 512 × 512 canvas.
+// The two lower G strokes start where the descending 7 crosses the bowl.
+const junctionDistance = 78 + Math.hypot(44, 112);
+const strokes = [
+  { id: "seven", d: "M197 241 H275 L203 429", start: 0 },
+  { id: "bowl", d: "M231 353 C218 354 203 354 192 352 C140 347 103 300 102 246 C101 181 150 133 212 133 C246 131 267 144 287 166 L340 222 L416 143 V353", start: junctionDistance },
+  { id: "bar", d: "M231 353 Q246 353 258 352", start: junctionDistance },
+];
+
+---
+<div class="home-monogram">
+  <GMLogo size={256} />
+  <svg class="monogram-ink" viewBox="0 0 512 512" aria-hidden="true" focusable="false" fill="none">
+    <defs>
+      {strokes.map(({ id, d, start }) => <path id={`gm-trace-${id}`} d={d} data-start={start} />)}
+      <linearGradient id="gm-ruby" gradientUnits="userSpaceOnUse" x1="136" y1="136" x2="387" y2="396">
+        <stop stop-color="#70162b" />
+        <stop offset=".23" stop-color="#c52840" />
+        <stop offset=".40" stop-color="#ed4853" />
+        <stop offset=".48" stop-color="#ffc0b0" />
+        <stop offset=".55" stop-color="#e9434c" />
+        <stop offset=".72" stop-color="#8f142d" />
+        <stop offset="1" stop-color="#e84953" />
+      </linearGradient>
+      <filter id="gm-feather" filterUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+        <feGaussianBlur stdDeviation="21" />
+      </filter>
+      {strokes.map(({ id }) => (
+        <mask id={`gm-trail-${id}`} maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+          <use href={`#gm-trace-${id}`} class="ink-window" opacity="0" stroke="white" stroke-width="92"
+            stroke-linejoin="round" filter="url(#gm-feather)" />
+        </mask>
+      ))}
+    </defs>
+    {strokes.map(({ id }) => (
+      <use href={`#gm-trace-${id}`} stroke="url(#gm-ruby)" stroke-width="24" stroke-linejoin="round"
+        stroke-linecap="round" mask={`url(#gm-trail-${id})`} />
+    ))}
+  </svg>
+</div>
+
+<style>
+  .home-monogram {
+    position: relative;
+    width: clamp(180px, 22vw, 268px);
+    aspect-ratio: 1;
+  }
+  .home-monogram :global(.gm-logo) { display: block; width: 100%; height: 100%; }
+  .monogram-ink {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    mask: url("/assets/brand/gm-monogram-mask.png") center / contain no-repeat;
+  }
+  @media (max-width: 720px) {
+    .home-monogram { width: clamp(72px, 23vw, 148px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .monogram-ink { display: none; }
+  }
+</style>
+
+<script>
+  const logo = document.querySelector<SVGSVGElement>(".monogram-ink");
+  if (logo && "IntersectionObserver" in window) {
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    const cycle = 12000;
+    const initialWait = 3000;
+    const unitsPerMs = 1.95;
+    const trailLength = 480;
+    const animations: Animation[] = [];
+    let visible = false;
+
+    for (const ink of logo.querySelectorAll<SVGUseElement>(".ink-window")) {
+      const path = logo.querySelector<SVGPathElement>(ink.getAttribute("href")!);
+      if (!path) continue;
+      const length = path.getTotalLength();
+      const start = (initialWait + Number(path.dataset.start) / unitsPerMs) / cycle;
+      const arrival = start + length / unitsPerMs / cycle;
+      const end = arrival + trailLength / unitsPerMs / cycle;
+
+      // A single feathered window reveals the metallic surface along each stroke.
+      // Keep its leading edge at a constant speed as the remaining tail fades out.
+      ink.style.strokeDasharray = `${trailLength} ${length + trailLength + 2}`;
+      const animation = ink.animate([
+        { offset: 0, strokeDashoffset: trailLength, opacity: 0 },
+        { offset: start, strokeDashoffset: trailLength, opacity: 1 },
+        { offset: arrival, strokeDashoffset: trailLength - length, opacity: 1 },
+        { offset: end, strokeDashoffset: -length, opacity: 0 },
+        { offset: 1, strokeDashoffset: -length, opacity: 0 },
+      ], { duration: cycle, iterations: Infinity, easing: "linear" });
+      animation.pause();
+      animations.push(animation);
+    }
+
+    const updatePlayback = () => {
+      const playing = visible && !document.hidden && !reducedMotion.matches;
+      for (const animation of animations) {
+        if (playing) animation.play();
+        else animation.pause();
+      }
+    };
+    new IntersectionObserver(([entry]) => {
+      visible = entry.intersectionRatio >= 0.6;
+      updatePlayback();
+    }, { threshold: 0.6 }).observe(logo);
+    document.addEventListener("visibilitychange", updatePlayback);
+    reducedMotion.addEventListener("change", updatePlayback);
+  }
+</script>

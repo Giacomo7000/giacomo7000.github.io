@@ -2,7 +2,7 @@
 import type { Lang } from "@data/site";
 import { t, localize, localizedPath } from "@lib/i18n";
 
-const { items, lang } = Astro.props as { items: any[]; lang: Lang };
+const { items, lang, placeholder = t(lang, "searchPlaceholder") } = Astro.props as { items: any[]; lang: Lang; placeholder?: string };
 const localizedItems = items.map((item) => ({
   ...item,
   type: localize(item.type, lang),
@@ -14,7 +14,7 @@ const localizedItems = items.map((item) => ({
 
 <section class="search card reveal" aria-labelledby="search-title">
   <label id="search-title" for="site-search">{t(lang, "search")}</label>
-  <input id="site-search" type="search" placeholder={t(lang, "searchPlaceholder")} data-search-input />
+  <input id="site-search" type="search" placeholder={placeholder} data-search-input />
   <div class="results" data-search-results aria-live="polite" hidden></div>
   <template data-empty>{t(lang, "noResults")}</template>
 </section>

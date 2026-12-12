@@ -7,39 +7,120 @@ import { localizedPath } from "@lib/i18n";
 import { t } from "@lib/i18n";
 
 const { lang, path } = Astro.props as { lang: Lang; path: string };
+const home = path === localizedPath(lang, "/");
+const navigation = navItems.map(item => {
+  const page = localizedPath(lang, item.href);
+  const target = home ? `#${item.key === "home" ? "top" : item.key}` : page;
+  const current = home ? (item.key === "home" ? "location" : undefined)
+    : (path === page || (item.href !== "/" && path.startsWith(page + "/"))) ? "page" : undefined;
+  return { target, label: t(lang, item.key), current };
+});
 ---
 
-<header class="site-header">
+<header class="site-header" data-preview-home={home || undefined}>
   <nav class="nav container" aria-label={t(lang, "mainNavigation")}>
-    <a class="brand" href={localizedPath(lang, "/")} data-logo-hit>
+    <a class="brand" href={home ? "#top" : localizedPath(lang, "/")} data-logo-hit>
       <GMLogo />
       <span>Giacomo Mariuzza</span>
     </a>
-    <div class="nav-links">
-      {navItems.map((item) => (
-        <a href={localizedPath(lang, item.href)} aria-current={path === localizedPath(lang, item.href) || (item.href !== "/" && path.startsWith(localizedPath(lang, item.href) + "/")) ? "page" : undefined}>
-          {t(lang, item.key)}
-        </a>
-      ))}
-    </div>
-    <div class="nav-actions">
-      <LanguageToggle lang={lang} path={path} />
-      <ThemeToggle label={t(lang, "toggleTheme")} />
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation-panel">
+      <span class="menu-symbol" aria-hidden="true"></span>
+      Menu
+    </button>
+    <div id="navigation-panel" class="nav-panel">
+      <div class="nav-links">
+        {navigation.map(({ target, label, current }) => (
+          <a href={target} aria-current={current}>
+            {label}
+          </a>
+        ))}
+      </div>
+      <div class="nav-actions">
+        <LanguageToggle lang={lang} path={path} />
+        <ThemeToggle label={t(lang, "toggleTheme")} />
+      </div>
     </div>
   </nav>
+  {home && <div class="nav-progress" aria-hidden="true"></div>}
 </header>
 
-<script is:inline>
+<script>
+  const header = document.querySelector<HTMLElement>(".site-header");
+  const toggle = header?.querySelector<HTMLButtonElement>(".menu-toggle");
+  if (header && toggle) {
+    const mobile = matchMedia("(max-width: 860px)");
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute("aria-expanded", String(open));
+      header.toggleAttribute("data-open", open);
+      header.removeAttribute("data-away");
+    };
+    header.setAttribute("data-interactive", "");
+    toggle.addEventListener("click", () => setOpen(!header.hasAttribute("data-open")));
+    document.addEventListener("click", (event) => {
+      if (!(event.target instanceof Element) || !header.hasAttribute("data-open")) return;
+      if (!header.contains(event.target) || event.target.closest("a")) setOpen(false);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && header.hasAttribute("data-open")) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    header.addEventListener("focusout", (event) => {
+      if (event.relatedTarget instanceof Node && !header.contains(event.relatedTarget)) setOpen(false);
+    });
+    let lastY = window.scrollY;
+    const trackScroll = () => {
+      if (!mobile.matches) return;
+      const y = Math.max(0, window.scrollY);
+      if (y < 80 || header.hasAttribute("data-open")) {
+        header.removeAttribute("data-away");
+      } else if (Math.abs(y - lastY) < 14) {
+        return;
+      } else {
+        header.toggleAttribute("data-away", y > lastY);
+      }
+      lastY = y;
+    };
+    window.addEventListener("scroll", trackScroll, { passive: true });
+    mobile.addEventListener("change", () => setOpen(false));
+    window.addEventListener("pageshow", () => setOpen(false));
+  }
+
   (() => {
     const menu = document.querySelector(".nav-links");
-    const current = menu?.querySelector('[aria-current="page"]');
-    const revealCurrent = () => {
-      if (menu && current && menu.scrollWidth > menu.clientWidth) {
-        current.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" });
-      }
-    };
-    requestAnimationFrame(revealCurrent);
-    window.addEventListener("load", revealCurrent, { once: true });
+    const home = document.querySelector("[data-preview-home]");
+    if (home && menu) {
+      const links = Array.from(menu.querySelectorAll<HTMLAnchorElement>("a[href^='#']"));
+      const sections = links.map((link) => document.getElementById(link.hash.slice(1)));
+      const progress = home.querySelector<HTMLElement>(".nav-progress");
+      let pending = false;
+      let active = links.findIndex((link) => link.hasAttribute("aria-current"));
+      const update = () => {
+        pending = false;
+        const scrollRange = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = scrollRange > 0 ? Math.max(0, Math.min(1, window.scrollY / scrollRange)) : 0;
+        const readingLine = home.getBoundingClientRect().bottom + Math.min(150, window.innerHeight * 0.21);
+        const current = ratio >= 0.997 ? sections.length - 1 : sections.reduce((index, section, position) => (
+          section && section.getBoundingClientRect().top <= readingLine ? position : index
+        ), 0);
+        progress?.style.setProperty("--page-progress", String(ratio));
+        if (current !== active) {
+          links[active]?.removeAttribute("aria-current");
+          links[current]?.setAttribute("aria-current", "location");
+          active = current;
+        }
+      };
+      const schedule = () => {
+        if (pending) return;
+        pending = true;
+        requestAnimationFrame(update);
+      };
+      window.addEventListener("scroll", schedule, { passive: true });
+      window.addEventListener("resize", schedule);
+      if ("ResizeObserver" in window) new ResizeObserver(schedule).observe(document.body);
+      schedule();
+    }
   })();
 </script>
 
@@ -49,103 +130,91 @@ const { lang, path } = Astro.props as { lang: Lang; path: string };
     top: 0;
     z-index: 50;
     border-bottom: 1px solid var(--line);
-    background: color-mix(in srgb, var(--bg) 82%, transparent);
-    backdrop-filter: blur(18px);
+    background: color-mix(in srgb, var(--bg) 94%, transparent);
+    backdrop-filter: blur(16px);
   }
-
   .nav {
-    display: grid;
-    grid-template-columns: auto 1fr auto;
+    display: flex;
     align-items: center;
-    gap: 22px;
-    min-height: 70px;
+    justify-content: space-between;
+    gap: clamp(12px, 2vw, 32px);
+    min-height: 68px;
   }
-
-  .brand {
+  .brand, .nav-actions, .nav-links { display: flex; align-items: center; }
+  .brand { gap: 9px; font-weight: 780; white-space: nowrap; }
+  .nav-panel { display: contents; }
+  .nav-actions { gap: 6px; }
+  .nav-links { gap: clamp(6px, 1.15vw, 18px); }
+  .nav-links a {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    font-weight: 800;
-  }
-
-  .brand span {
+    min-height: 44px;
+    color: var(--muted);
+    font-size: 0.84rem;
+    font-weight: 650;
     white-space: nowrap;
   }
-
-  .nav-links {
-    display: flex;
-    justify-content: center;
-    gap: 7px;
+  .nav-links a:hover, .nav-links a[aria-current] {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
   }
-
-  .nav-links a {
-    padding: 8px 11px;
-    border-radius: 999px;
-    color: var(--muted);
-    font-size: 0.92rem;
-    font-weight: 700;
+  .nav-progress {
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(var(--page-progress, 0));
+    transform-origin: left;
+    pointer-events: none;
   }
-
-  .nav-links a[aria-current="page"],
-  .nav-links a:hover {
-    background: var(--tag);
-    color: var(--text);
-  }
-
-  .nav-actions {
-    display: flex;
-    justify-content: flex-end;
-    gap: 8px;
-  }
-
-  @media (max-width: 1100px) {
-    .nav {
-      grid-template-columns: 1fr auto;
-      grid-template-areas: "brand actions" "links links";
-      gap: 12px;
-      padding: 12px 0;
-    }
-
-    .nav-links {
-      grid-area: links;
-      display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 3px;
-    }
-
-    .brand { grid-area: brand; }
-    .nav-actions { grid-area: actions; }
-    .brand span { font-size: 0.92rem; }
-    .nav-links a {
-      display: grid;
-      place-items: center;
+  .menu-toggle { display: none; }
+  @media (max-width: 860px) {
+    .nav { min-height: 58px; flex-wrap: wrap; gap: 0; }
+    .nav-panel { display: block; width: 100%; padding-bottom: 10px; }
+    .nav-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+    .nav-links a { font-size: 1rem; border-bottom: 1px solid var(--line); }
+    .nav-actions { margin-top: 12px; }
+    .site-header[data-interactive] .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
       min-height: 44px;
-      padding: 8px 2px;
-      font-size: clamp(0.76rem, 2.4vw, 0.92rem);
-      white-space: nowrap;
+      padding: 0 4px 0 12px;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
     }
-  }
-
-  @media (max-width: 600px) {
-    .nav-links {
-      display: flex;
-      justify-content: space-between;
-      gap: 4px;
-      max-width: 100%;
-      overflow-x: auto;
-      scrollbar-width: thin;
+    .menu-symbol { position: relative; width: 17px; height: 12px; }
+    .menu-symbol::before, .menu-symbol::after {
+      content: "";
+      position: absolute;
+      inset: 3px 0 auto;
+      height: 1.5px;
+      background: currentColor;
+      transition: transform 160ms ease;
     }
-    .nav-links a {
-      flex: 0 0 auto;
-      min-width: 44px;
-      padding-inline: 7px;
-      font-size: 0.875rem;
+    .menu-symbol::after { top: 9px; }
+    [data-open] .menu-symbol::before { transform: translateY(3px) rotate(45deg); }
+    [data-open] .menu-symbol::after { transform: translateY(-3px) rotate(-45deg); }
+    [data-interactive] .nav-panel {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      max-height: calc(100dvh - 60px);
+      overflow-y: auto;
+      padding: 8px max(16px, calc((100% - 760px) / 2)) 18px;
+      border-block: 1px solid var(--line);
+      background: var(--bg);
+      box-shadow: 0 12px 20px rgb(0 0 0 / 8%);
     }
-  }
-
-  @media (max-width: 380px) {
-    .brand span {
-      display: none;
-    }
+    [data-interactive]:not([data-open]) .nav-panel { display: none; }
+    .site-header { transition: transform 190ms ease-out; }
+    .site-header[data-away]:not(:has(:focus-visible)) { transform: translateY(calc(-100% - 2px)); }
   }
 </style>

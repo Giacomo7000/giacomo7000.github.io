@@ -3,10 +3,10 @@ title:
   en: "silvIA"
   it: "silvIA"
 subtitle:
-  en: "A macOS app for local audio transcription, designed to keep meeting recordings under the user's control."
+  en: "Transcribe meetings on your Mac and keep the recordings local."
   it: "Un'app macOS per trascrivere audio in locale, pensata per mantenere il controllo sulle registrazioni delle riunioni."
 summary:
-  en: "A personal macOS app combining local speech recognition, speaker separation, and live RAM and temperature monitoring, without sending recordings to cloud services."
+  en: "A Mac app that turns recordings into transcripts, separates speakers and shows how much memory the job is using."
   it: "Un'app macOS personale che unisce trascrizione locale, separazione degli interlocutori e monitoraggio di RAM e temperatura, senza inviare le registrazioni a servizi cloud."
 year: "October 2026"
 date: "2026-10"
@@ -18,7 +18,14 @@ role:
   en: "Personal project"
   it: "Progetto personale"
 technologies: ["SwiftUI", "macOS", "Python", "MLX", "Whisper", "Parakeet", "pyannote.audio", "SQLite"]
-featured: false
+spotlight:
+  order: 1
+  caption:
+    it: "Trascrizione privata delle riunioni"
+    en: "Private meeting transcription"
+  description:
+    it: "Ho sviluppato un’app Mac che trascrive le registrazioni e distingue gli interlocutori. L’audio delle riunioni viene elaborato sul dispositivo, anche quando contiene informazioni riservate."
+    en: "I built a Mac app that transcribes meetings and labels who spoke when. The audio stays on the device, which makes the app useful for confidential conversations."
 cover: "/assets/projects/silvia.webp"
 coverFit: "logo"
 sections:
@@ -26,10 +33,7 @@ sections:
       en: "Context"
       it: "Contesto"
     body:
-      en: |-
-        I built silvIA to transcribe recordings without relying on paid online services or sending audio to someone else's servers. The idea came especially from business meetings: conversations can contain information that a company wants to keep within its own environment, while still benefiting from AI tools.
-
-        Privacy was one reason; independence was another. I wanted a tool I could keep using without depending on a subscription, service availability, or a provider changing its offering. Once the models and dependencies are installed, audio processing runs locally on the Mac.
+      en: "I often want a transcript of a meeting without handing the recording to a cloud service. I built silvIA for that use case. Once it’s set up, the Mac handles the audio locally and I can keep using the app without a subscription."
       it: |-
         Ho sviluppato silvIA per trascrivere registrazioni senza dipendere da servizi online a pagamento e senza inviare l'audio a server esterni. L'idea nasce soprattutto pensando alle riunioni aziendali: conversazioni che possono contenere informazioni da mantenere all'interno dell'azienda, pur beneficiando degli strumenti AI.
 
@@ -39,35 +43,35 @@ sections:
       it: "Come funziona"
     body:
       en: |-
-        The native SwiftUI interface lets me choose the transcription model, start the AI engine, and import a recording in formats such as M4A, MP3, or WAV. A Python processing layer runs the selected models locally, while the app manages the meeting library and displays the transcript.
+        I import a recording, choose a transcription model and start processing. The app shows the transcript and keeps the original audio, generated text and speaker labels separately in the local meeting library.
 
-        Original recordings are preserved separately from the generated text and speaker annotations. Local files and SQLite storage keep the meeting data on the machine. The engine can be stopped when it is no longer needed, releasing the memory occupied by the models.
+        I can stop the processing engine when I’m done to free the memory used by the models.
       it: |-
-        L'interfaccia nativa in SwiftUI permette di scegliere il modello di trascrizione, avviare il motore AI e importare una registrazione in formati come M4A, MP3 o WAV. Un livello di elaborazione in Python esegue i modelli localmente, mentre l'app gestisce la libreria delle riunioni e mostra la trascrizione.
+        Importo la registrazione, scelgo il modello di trascrizione e avvio l’elaborazione. L’app mostra il testo e conserva separatamente l’audio originale, la trascrizione e le etichette degli interlocutori nell’archivio locale.
 
-        Le registrazioni originali vengono conservate separatamente dal testo generato e dalle annotazioni sugli interlocutori. File locali e archiviazione SQLite mantengono i dati delle riunioni sulla macchina. Quando non serve più, il motore può essere arrestato per liberare la memoria occupata dai modelli.
+        Quando ho finito posso arrestare l’elaborazione per liberare la memoria occupata dai modelli.
   - title:
-      en: "Models and speaker separation"
-      it: "Modelli e separazione degli interlocutori"
+      en: "Separating and recognising speakers"
+      it: "Distinguere e riconoscere gli interlocutori"
     body:
       en: |-
-        I explored Whisper Large V3 and Parakeet TDT 0.6B v3 through their MLX implementations for Apple Silicon. Whisper Large V3 is the default transcription model, while Parakeet remains available as an alternative. Keeping the choice separate from the interface makes it possible to try different engines within the same workflow.
+        I tested two transcription models and kept both available so I could compare them in the same workflow. The app detects when the speaker changes and labels each turn in the transcript.
 
-        For recordings with multiple speakers, Community-1 from pyannote.audio identifies speaker turns and aligns them with the transcript. Optional recognition with WeSpeaker can associate voices with explicitly saved local profiles. Separating speakers and identifying a known person remain distinct operations: recognition is disabled by default, and uncertain matches retain anonymous speaker labels.
+        Voice recognition is optional and off by default. It checks against profiles the user has saved on the Mac. When a match is uncertain, the transcript keeps the anonymous label.
       it: |-
-        Ho esplorato Whisper Large V3 e Parakeet TDT 0.6B v3 attraverso le rispettive implementazioni MLX per Apple Silicon. Whisper Large V3 è il modello di trascrizione predefinito, mentre Parakeet resta disponibile come alternativa. Mantenere questa scelta separata dall'interfaccia permette di provare motori diversi all'interno dello stesso flusso di lavoro.
+        Ho provato due modelli di trascrizione e li ho mantenuti entrambi disponibili per poterli confrontare nello stesso flusso. L’app rileva quando cambia l’interlocutore e lo indica nel testo.
 
-        Per le registrazioni con più persone, Community-1 di pyannote.audio individua i turni di parola e li allinea alla trascrizione. Il riconoscimento facoltativo con WeSpeaker può associare le voci a profili salvati esplicitamente in locale. Separare gli interlocutori e riconoscere una persona conosciuta restano operazioni distinte: il riconoscimento è disattivato di default e le corrispondenze incerte mantengono etichette anonime.
+        Il riconoscimento vocale è facoltativo e disattivato per impostazione predefinita. Il confronto avviene con i profili salvati sul Mac. Se l’associazione è incerta, il nome rimane anonimo.
   - title:
-      en: "Making local processing visible"
+      en: "Monitoring the Mac during transcription"
       it: "Rendere visibile l'elaborazione locale"
     body:
-      en: "Running AI on a personal computer also means understanding its resource use. The interface shows system RAM usage and chip temperature when the sensor reading is available, alongside the engine state and processing progress. These readings help me keep an eye on the Mac during longer recordings; they are used live in the interface rather than collected as research metrics."
+      en: "The app shows processing progress, memory usage and chip temperature when a sensor reading is available. I use those live readings to keep an eye on the Mac during long recordings."
       it: "Eseguire l'AI sul proprio computer significa anche capire quali risorse sta utilizzando. L'interfaccia mostra l'utilizzo della RAM di sistema e la temperatura del chip, quando la lettura del sensore è disponibile, insieme allo stato del motore e all'avanzamento dell'elaborazione. Queste informazioni mi permettono di tenere sotto controllo il Mac durante le registrazioni più lunghe; vengono usate in tempo reale nell'interfaccia, senza essere raccolte come metriche di ricerca."
   - title:
       en: "Result"
       it: "Risultato"
     body:
-      en: "Completed in October 2026, silvIA is a personal application I use for local transcription. The result is a single workflow that brings together audio import, transcription, speaker separation, and resource monitoring. It turns my original goal into a working tool: keeping control of recordings and their processing, with business meetings as the main use case that inspired the project."
+      en: "I finished silvIA in October 2026 and use it to transcribe recordings on my Mac. Import, transcription and speaker labelling happen in one workflow, with the original audio and the output stored locally."
       it: "Completata a ottobre 2026, silvIA è un'applicazione personale che utilizzo per la trascrizione locale. Il risultato è un unico flusso che riunisce importazione dell'audio, trascrizione, separazione degli interlocutori e monitoraggio delle risorse. L'idea iniziale è diventata uno strumento funzionante: mantenere il controllo sulle registrazioni e sulla loro elaborazione, con le riunioni aziendali come principale scenario che ha ispirato il progetto."
 ---

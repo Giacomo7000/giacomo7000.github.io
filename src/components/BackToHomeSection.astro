@@ -1,0 +1,52 @@
+---
+import type { Lang } from "@data/site";
+import { localizedPath } from "@lib/i18n";
+
+const { lang, section, fallback } = Astro.props as {
+  lang: Lang;
+  section: "about" | "experience" | "home-certifications" | "projects" | "contributions" | "archive" | "contact";
+  fallback?: { href: string; label: string };
+};
+const homeHref = localizedPath(lang, "/") + "#" + section;
+const homeLabel = lang === "it" ? "Torna alla home" : "Back to the homepage";
+---
+
+<a class="back-home" href={fallback?.href ?? homeHref} data-back-home-section={homeHref} data-home-label={homeLabel}>
+  <span class="back-arrow" aria-hidden="true">←</span>
+  <span data-back-label>{fallback?.label ?? homeLabel}</span>
+</a>
+
+<script>
+  const link = document.querySelector<HTMLAnchorElement>("[data-back-home-section]");
+  if (link?.dataset.backHomeSection && document.referrer) {
+    const referrer = new URL(document.referrer);
+    const home = new URL(link.dataset.backHomeSection, location.href);
+    const normalizePath = (path: string) => path.replace(/(?:\/index\.html|\/)$/, "");
+    if (referrer.origin === home.origin && normalizePath(referrer.pathname) === normalizePath(home.pathname)) {
+      link.href = home.href;
+      const label = link.querySelector("[data-back-label]");
+      if (label && link.dataset.homeLabel) label.textContent = link.dataset.homeLabel;
+      link.addEventListener("click", (event) => {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || history.length < 2) return;
+        event.preventDefault();
+        history.back();
+      });
+    }
+  }
+</script>
+
+<style>
+  .back-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 44px;
+    margin: -5px 0 24px;
+    color: var(--accent);
+    font-size: 0.9rem;
+    font-weight: 750;
+  }
+
+  .back-home .back-arrow { font-size: 1.24rem; }
+  .back-home:hover { text-decoration: underline; text-underline-offset: 4px; }
+</style>

@@ -19,7 +19,7 @@ const roomName = (id: string) => localize(museum.rooms.find((room) => room.id ==
     <section class="museum-hero container" aria-labelledby="museum-title">
       <div class="museum-hero-copy">
         <p class="eyebrow museum-microline">{t(lang, "museumCollection")}</p>
-        <h1 id="museum-title">{t(lang, "museumHeroStart")}<br />{t(lang, "museumHeroMiddle")} <em>{t(lang, "museumHeroStory")}</em></h1>
+        <h1 id="museum-title">{t(lang, "museumHeroStart")}<br />{" "}{t(lang, "museumHeroMiddle")} <em>{t(lang, "museumHeroStory")}</em></h1>
         <p class="lead">{t(lang, "museumDescription")}</p>
         <Button href="#sale">{t(lang, "museumExplore")} <span aria-hidden="true">↘</span></Button>
       </div>

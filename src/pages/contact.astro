@@ -1,4 +1,5 @@
 ---
+import BackToHomeSection from "@components/BackToHomeSection.astro";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import Button from "@components/Button.astro";
 import SectionHeading from "@components/SectionHeading.astro";
@@ -7,9 +8,10 @@ import { site } from "@data/site";
 const lang = "en";
 ---
 
-<BaseLayout lang={lang} title="Contact" path="/contact" description="Contact Giacomo Mariuzza for professional conversations and applied AI project discussions.">
+<BaseLayout lang={lang} title="Contact" path="/contact" description="Get in touch with Giacomo Mariuzza about AI projects, roles and collaborations.">
   <section class="page-hero container">
-    <SectionHeading eyebrow="Contact" title="Feel free to write me." lead="For projects, collaborations, or simply to talk about AI, software, and things to build." />
+    <BackToHomeSection lang={lang} section="contact" />
+    <SectionHeading eyebrow="Contact" title="Get in touch" lead="Have a project in mind or want to talk about AI and software? Send me an email." />
     <div class="contact-grid">
       <div class="contact-card card reveal">
         <h2>Direct links</h2>

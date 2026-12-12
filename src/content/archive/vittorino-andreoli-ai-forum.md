@@ -3,7 +3,7 @@ title:
   en: "Meeting Vittorino Andreoli at AI Forum"
   it: "L'incontro con Vittorino Andreoli ad AI Forum"
 summary:
-  en: "Meeting and listening to Dr Vittorino Andreoli in Tavagnacco: a conversation about vulnerability, relationships, and kindness that felt like a lesson in life."
+  en: "At AI Forum in Tavagnacco, Dr Vittorino Andreoli spoke about vulnerability, relationships and the ways we show up for one another."
   it: "Incontrare e ascoltare il Dott. Vittorino Andreoli a Tavagnacco: fragilità, legami e gentilezza in un incontro che ho vissuto come una lezione di vita."
 date: "2026-10-17"
 location: "Tavagnacco, Italy"
@@ -12,13 +12,13 @@ cover: "/assets/archive/vittorino-andreoli-ai-forum.webp"
 tags: ["AI Forum", "Vittorino Andreoli", "Humanity"]
 sections:
   - title:
-      en: "An encounter that stayed with me"
+      en: "Listening to Andreoli"
       it: "Un incontro che mi è rimasto"
     body:
       en: |-
-        On October 17, 2026, I had the pleasure of meeting and listening to Dr Vittorino Andreoli at AI Forum in Tavagnacco. I enjoyed his talk immensely: the way he spoke, his humour, and the sensitivity with which he brought us close to such profound subjects.
+        I met Dr Vittorino Andreoli and heard him speak at AI Forum in Tavagnacco on 17 October 2026. I loved his humour and the ease with which he guided us into difficult subjects.
 
-        What stayed with me was how much of the conversation was about life: our vulnerabilities, the people we love, the meaning we give to our experiences, and the way we treat one another. These are things that concern all of us, and hearing him speak about them made this encounter particularly meaningful to me.
+        He spoke about our vulnerabilities, the people we love and the meaning we give to what happens in our lives. I kept thinking about how much of what he said came back to the way we treat one another.
       it: |-
         Il 17 ottobre 2026 ho avuto il piacere di incontrare e ascoltare il Dott. Vittorino Andreoli ad AI Forum, a Tavagnacco. Il suo intervento mi è piaciuto moltissimo: il modo di parlare, l'ironia e la sensibilità con cui è riuscito a rendere vicini argomenti profondi.
 
@@ -28,9 +28,9 @@ sections:
       it: "Dall'io al noi"
     body:
       en: |-
-        One of the ideas that struck me most was his view of vulnerability as a reminder that we need other people. Recognising our limits can open us to relationships, listening, and asking for help.
+        Andreoli spoke of vulnerability as a reminder that we need other people. Recognising our limits can make it easier to listen and ask for help.
 
-        “We need to change pronouns: use ‘we’ rather than ‘I’,” he said, in translation from Italian. I found that invitation particularly powerful: even when we talk about ourselves, our lives are full of other people. Our experiences, memories, and the people we have become also carry something of those who have been alongside us.
+        “We need to change pronouns: use ‘we’ rather than ‘I’,” he said, in translation from Italian. Even when I’m talking about myself, so much of that story comes from the people who have been alongside me.
       it: |-
         Uno dei passaggi che mi ha colpito di più riguarda la fragilità come consapevolezza di avere bisogno degli altri. Riconoscere i propri limiti può aprire alla relazione, all'ascolto e alla possibilità di chiedere aiuto.
 
@@ -40,9 +40,9 @@ sections:
       it: "La gentilezza nei gesti quotidiani"
     body:
       en: |-
-        I also appreciated his reflection on giving something of ourselves: our time, our willingness to help, our attention. It is a simple idea, and perhaps that is why it stays with you. A smile, listening to someone, or being there can make another person feel seen.
+        I liked what he said about giving someone a bit of ourselves, whether that’s our time, our attention or an offer to help. A smile or a moment spent listening can make someone feel seen.
 
-        His words left me wanting to pay more attention to these everyday gestures. I think this is what I appreciated most about the encounter: his ability to speak about deep questions while bringing them back to things we can actually do in our own lives.
+        His talk left me wanting to pay closer attention to those everyday moments.
       it: |-
         Mi è piaciuta molto anche la riflessione sul dono come possibilità di dare qualcosa di sé: il proprio tempo, la disponibilità, l'attenzione. È un pensiero semplice, e forse proprio per questo rimane. Un sorriso, l'ascolto o la presenza possono far sentire un'altra persona riconosciuta.
 
@@ -52,9 +52,9 @@ sections:
       it: "Tenere le persone al centro della tecnologia"
     body:
       en: |-
-        In a forum dedicated to artificial intelligence, Andreoli also invited us to think about technology as a tool that helps people, while leaving room for imagination, relationships, and our own judgement.
+        At an event devoted to AI, Andreoli asked us to make room for imagination, relationships and our own judgement as we use technology.
 
-        For someone like me, who studies and works with AI, it was a valuable perspective to hear. Alongside what we can build, there is the question of what kind of life we want those tools to support. It is a question I am taking away from this encounter, together with the pleasure of having listened to him.
+        That stuck with me because I study and work with AI. His talk made me consider what kind of life I want the tools I build to support.
       it: |-
         In un forum dedicato all'intelligenza artificiale, Andreoli ha invitato anche a pensare alla tecnologia come a uno strumento al servizio delle persone, lasciando spazio all'immaginazione, alle relazioni e al nostro giudizio.
 

@@ -1,4 +1,5 @@
 ---
+import BackToHomeSection from "@components/BackToHomeSection.astro";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import ExperienceCard from "@components/ExperienceCard.astro";
 import { getExperienceEntries, getCertifications } from "@lib/content";
@@ -11,21 +12,22 @@ const certifications = await getCertifications();
 const copy = lang === "it" ? {
   title: "Le competenze, nella pratica.",
   lead: "Il lavoro in azienda, la collaborazione in team e la formazione continua. Le esperienze attraverso cui metto alla prova quello che imparo.",
-  workTitle: "Il mio percorso sul campo.",
+  workTitle: "Esperienze lavorative",
   workLead: "Esperienze professionali, attività in team universitari e tirocini.",
   certTitle: "Continuare a imparare.",
   certLead: "Corsi completati e credenziali verificabili: piccoli passi per approfondire ciò su cui lavoro."
 } : {
-  title: "Putting skills into practice.",
-  lead: "Working in companies, collaborating in teams, and continuing to learn. The experiences through which I put what I learn to the test.",
-  workTitle: "Experience in the field.",
-  workLead: "Professional experience, university team activities, and internships.",
-  certTitle: "Always learning.",
-  certLead: "Completed courses and verifiable credentials: steps towards a deeper understanding of the work I do."
+  title: "Where I’ve worked and what I’ve learned",
+  lead: "My work with clients, my time on university teams and the training I’ve completed along the way.",
+  workTitle: "Work and team experience",
+  workLead: "From client projects at AiperTech to university racing and my first internship.",
+  certTitle: "Courses and credentials",
+  certLead: "Explore the courses I’ve completed and follow the links to verify my credentials."
 };
 ---
 
 <BaseLayout lang={lang} title={t(lang, "experience")} description={copy.lead} path={localizedPath(lang, "/experience")}>
+  <div class="container experience-back"><BackToHomeSection lang={lang} section="experience" /></div>
   <section class="experience-hero container" aria-labelledby="experience-title">
     <p class="eyebrow">{t(lang, "experience")}</p>
     <h1 id="experience-title">{copy.title}</h1>
@@ -62,6 +64,8 @@ const copy = lang === "it" ? {
 </BaseLayout>
 
 <style>
+  .experience-back { padding-top: 30px; }
+  .experience-back + .experience-hero { padding-top: 0; }
   .experience-hero { display: grid; gap: 22px; padding-block: clamp(52px, 7vw, 88px) 64px; }
   .experience-hero .eyebrow { margin: 0; }
   h1 { max-width: 920px; font-size: clamp(2.6rem, 6vw, 5.8rem); line-height: 1.06; letter-spacing: -0.025em; text-wrap: balance; }

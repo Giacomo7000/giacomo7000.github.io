@@ -4,13 +4,15 @@ import type { Lang } from "@data/site";
 import { localize, localizedPath, t } from "@lib/i18n";
 import { formatArchiveDate } from "@lib/dates";
 
-const { entry, lang } = Astro.props as { entry: CollectionEntry<"archive">; lang: Lang };
+const { entry, lang, highlight = false } = Astro.props as { entry: CollectionEntry<"archive">; lang: Lang; highlight?: boolean };
+const contribution = highlight ? entry.data.contribution : undefined;
+const title = localize(contribution?.title ?? entry.data.title, lang);
 const href = localizedPath(lang, `/archive/${entry.slug}`);
 const displayDate = formatArchiveDate(entry.data, lang);
 const location = typeof entry.data.location === "string" ? entry.data.location : entry.data.location && localize(entry.data.location, lang);
 ---
 
-<a class="archive-card card reveal" href={href} aria-label={localize(entry.data.title, lang)}>
+<a class="archive-card card reveal" href={href} aria-label={contribution ? `${title} · ${localize(contribution.context, lang)}` : title}>
   {entry.data.cover && (
     <div class="cover">
       <img src={entry.data.cover} alt="" loading="lazy" />
@@ -18,11 +20,13 @@ const location = typeof entry.data.location === "string" ? entry.data.location :
   )}
   <div class="card-body">
     <div class="meta">
-      <time datetime={entry.data.date}>{displayDate}</time>
-      {location && <span>{location}</span>}
+      {contribution ? <span class="event-result">{localize(contribution.context, lang)}</span> : <>
+        <time datetime={entry.data.date}>{displayDate}</time>
+        {location && <span>{location}</span>}
+      </>}
     </div>
-    <h3>{localize(entry.data.title, lang)}</h3>
-    <p>{localize(entry.data.summary, lang)}</p>
+    <h3>{title}</h3>
+    <p>{localize(contribution?.description ?? entry.data.summary, lang)}</p>
     <span class="text-link">{t(lang, "readMore")}</span>
   </div>
 </a>
@@ -66,6 +70,8 @@ const location = typeof entry.data.location === "string" ? entry.data.location :
   p {
     color: var(--muted);
   }
+
+  .event-result { color: var(--accent); }
 
   .text-link {
     width: fit-content;

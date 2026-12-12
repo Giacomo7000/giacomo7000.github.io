@@ -3,12 +3,12 @@ title:
   en: "Student internship at Thinking Flows"
   it: "Tirocinio aziendale in Thinking Flows"
 subtitle:
-  en: "A first experience in a company, combining programming, application development, and hands-on work with computer hardware."
+  en: "My first chance to build software and work with computer hardware in a company."
   it: "Una prima esperienza in azienda, tra programmazione, sviluppo di applicazioni e attività pratiche sull’hardware dei computer."
 summary:
-  en: "A student internship exploring software and hardware: studying and building applications, programming, and working directly with computers."
+  en: "During a student internship, I helped build applications and worked directly with their hardware."
   it: "Un tirocinio formativo tra software e hardware: studio e creazione di applicazioni, programmazione e attività pratiche sui computer."
-year: "May 2019"
+year: "May – June 2019"
 date: "2019-05"
 order: 100
 status:
@@ -21,8 +21,8 @@ organization:
   en: "Thinking Flows"
   it: "Thinking Flows"
 period:
-  en: "May 2019"
-  it: "Maggio 2019"
+  en: "May – June 2019"
+  it: "Maggio – giugno 2019"
 experienceType:
   en: "Student internship"
   it: "Tirocinio aziendale"
@@ -32,21 +32,21 @@ cover: "/assets/experience/thinking-flows.webp"
 coverFit: "logo"
 sections:
   - title:
-      en: "The experience"
+      en: "My first workplace experience"
       it: "L’esperienza"
     body:
-      en: "In May 2019, I completed a student internship at Thinking Flows. It gave me an early opportunity to experience a company environment and explore computing through practical activities, before the university path I later chose."
-      it: "Nel maggio 2019 ho svolto un tirocinio aziendale in Thinking Flows. È stata una prima occasione per conoscere un contesto di lavoro ed esplorare l’informatica attraverso attività pratiche, prima del percorso universitario che ho poi scelto."
+      en: "I interned at Thinking Flows from May to June 2019. It gave me a chance to see computing in practice before I decided what to study at university."
+      it: "Da maggio a giugno 2019 ho svolto un tirocinio aziendale in Thinking Flows. È stata una prima occasione per conoscere un contesto di lavoro ed esplorare l’informatica attraverso attività pratiche, prima del percorso universitario che ho poi scelto."
   - title:
       en: "What I worked on"
       it: "Le attività"
     body:
-      en: "The internship combined programming with studying and building applications. Alongside the software work, I also worked directly with computers and their hardware components, connecting what happens in code with the machines that run it."
+      en: "I studied how applications were put together, wrote code and worked on computers and their components. Moving between software and hardware helped me see how the two fit together."
       it: "Il tirocinio ha unito la programmazione allo studio e alla creazione di applicazioni. Alle attività software si è affiancato il lavoro diretto sui computer e sui loro componenti hardware, mettendo in relazione il codice con le macchine su cui viene eseguito."
   - title:
-      en: "What I took away"
+      en: "What I learned"
       it: "Cosa mi ha lasciato"
     body:
-      en: "It was a different experience from my later focus on AI, but an important introduction to practical computing: understanding how systems work, learning by doing, and approaching technical problems from both the software and hardware sides."
+      en: "The internship taught me to troubleshoot by looking at the whole system and testing my assumptions hands-on. It was an early foundation for the work I now do in AI."
       it: "È stata un’esperienza diversa dal successivo approfondimento dell’AI, ma un primo contatto importante con l’informatica concreta: capire come funzionano i sistemi, imparare facendo e affrontare i problemi tecnici sia dal lato software sia da quello hardware."
 ---
