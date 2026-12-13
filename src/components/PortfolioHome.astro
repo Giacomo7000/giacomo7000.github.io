@@ -16,7 +16,12 @@ const [projects, { fieldwork, events }, experiences, certifications] = await Pro
   getFeaturedProjects(), getArchiveListings(), getExperienceEntries(), getCertifications()
 ]);
 const copy = lang === "it" ? {
-  intro: "Lavoro con i clienti per capire dove l’AI può essere utile. Valuto la fattibilità delle loro idee e sviluppo con il team applicazioni per analizzare documenti e automatizzare attività.",
+  intro: [
+    "Lavoro con i clienti per capire dove l’AI può essere utile. ",
+    "Valuto la fattibilità",
+    " delle loro idee e sviluppo con il team applicazioni per analizzare documenti e ",
+    "automatizzare attività"
+  ],
   aboutLink: "Il mio percorso e il mio metodo",
   education: "Doppia laurea",
   educationLabel: "Magistrale in AI & Cybersecurity con l’Università di Klagenfurt, in corso",
@@ -36,7 +41,12 @@ const copy = lang === "it" ? {
   contactTitle: "Trasformiamo le idee in soluzioni AI.",
   contactLead: "Vuoi parlare di sviluppo AI, consulenza tecnica o possibili collaborazioni? Mettiamoci in contatto."
 } : {
-  intro: "At AiperTech, I help clients figure out where AI can make a difference and what’s feasible. Then I work with developers to build tools that analyse documents and automate routine tasks.",
+  intro: [
+    "At AiperTech, I help clients figure out where AI can make a difference and ",
+    "what’s feasible",
+    ". Then I work with developers to build tools that analyse documents and ",
+    "automate routine tasks"
+  ],
   aboutLink: "My background and how I work",
   education: "Dual degree",
   educationLabel: "Master’s in AI & Cybersecurity with the University of Klagenfurt, in progress",
@@ -56,6 +66,7 @@ const copy = lang === "it" ? {
   contactTitle: "Let’s talk about your AI project.",
   contactLead: "Get in touch about AI development, technical consulting or working together."
 };
+const [intro, feasibility, development, automation] = copy.intro;
 const href = (path: string) => localizedPath(lang, path);
 ---
 
@@ -65,7 +76,7 @@ const href = (path: string) => localizedPath(lang, path);
       <div class="home-intro">
         <p class="home-role eyebrow">{site.headlineRole}</p>
         <h1 id="home-title">Giacomo <span>Mariuzza</span></h1>
-        <p class="lead">{copy.intro}</p>
+        <p class="lead">{intro}<strong class="home-emphasis">{feasibility}</strong>{development}<strong class="home-emphasis">{automation}</strong>.</p>
         <div class="button-row home-actions">
           <Button href="#about">{copy.explore} <span aria-hidden="true">↓</span></Button>
           <Button href={href("/contact")} variant="secondary">{t(lang, "contactMe")}</Button>
