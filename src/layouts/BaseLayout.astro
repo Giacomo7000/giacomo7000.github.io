@@ -53,11 +53,8 @@ const umamiScript = import.meta.env.PUBLIC_UMAMI_SCRIPT_URL;
     <script is:inline>
       let savedTheme;
       try { savedTheme = localStorage.getItem("theme"); } catch {}
-      const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-      const initialTheme = savedTheme === "dark" || savedTheme === "light" ? savedTheme : systemTheme;
-      document.documentElement.dataset.theme = initialTheme;
+      document.documentElement.dataset.theme = savedTheme === "light" ? "light" : "dark";
     </script>
-    <noscript><style is:inline>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
     {plausibleDomain && <script defer data-domain={plausibleDomain} src="https://plausible.io/js/script.js"></script>}
     {umamiId && umamiScript && <script defer src={umamiScript} data-website-id={umamiId}></script>}
   </head>
@@ -101,15 +98,35 @@ const umamiScript = import.meta.env.PUBLIC_UMAMI_SCRIPT_URL;
         setLogos(next);
       });
 
-      const observer = "IntersectionObserver" in window && new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
+      const scrollMotion = window.matchMedia("(min-width: 861px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+      if (scrollMotion.matches && "IntersectionObserver" in window) {
+        const leadIn = 28;
+        const observer = new IntersectionObserver((entries) => {
+          for (const { target, isIntersecting } of entries) {
+            if (!isIntersecting) continue;
+            observer.unobserve(target);
+            target.classList.remove("reveal-pending");
+            if (scrollMotion.matches && !target.matches(":focus-within")) {
+              target.classList.add("reveal-entering");
+            }
           }
-        });
-      }, { threshold: 0.12 });
-      document.querySelectorAll(".reveal").forEach((el) => observer ? observer.observe(el) : el.classList.add("is-visible"));
+        }, { rootMargin: `0px 0px ${leadIn}px` });
+
+        // Leave rendered content visible and animate each group only once.
+        const targets = document.querySelectorAll("[data-home-motion], .reveal:not([data-home-motion] .reveal)");
+        const viewportBottom = window.innerHeight + leadIn;
+        const pending = Array.from(targets).filter((target) => target.getBoundingClientRect().top >= viewportBottom);
+        for (const target of pending) {
+          target.classList.add("reveal-pending");
+          observer.observe(target);
+        }
+
+        const finishReveal = ({ target, animationName }) => {
+          if (animationName === "section-reveal") target.classList.remove("reveal-entering");
+        };
+        document.addEventListener("animationend", finishReveal);
+        document.addEventListener("animationcancel", finishReveal);
+      }
     </script>
   </body>
 </html>

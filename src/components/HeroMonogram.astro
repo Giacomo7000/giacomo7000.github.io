@@ -50,6 +50,7 @@ const strokes = [
   }
   .home-monogram :global(.gm-logo) { display: block; width: 100%; height: 100%; }
   .monogram-ink {
+    display: none;
     position: absolute;
     inset: 0;
     width: 100%;
@@ -60,15 +61,15 @@ const strokes = [
   @media (max-width: 720px) {
     .home-monogram { width: clamp(72px, 23vw, 148px); }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .monogram-ink { display: none; }
+  @media (min-width: 861px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .monogram-ink { display: block; }
   }
 </style>
 
 <script>
   const logo = document.querySelector<SVGSVGElement>(".monogram-ink");
   if (logo && "IntersectionObserver" in window) {
-    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    const logoMotion = matchMedia("(min-width: 861px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
     const cycle = 12000;
     const initialWait = 3000;
     const unitsPerMs = 1.95;
@@ -99,7 +100,7 @@ const strokes = [
     }
 
     const updatePlayback = () => {
-      const playing = visible && !document.hidden && !reducedMotion.matches;
+      const playing = visible && !document.hidden && logoMotion.matches;
       for (const animation of animations) {
         if (playing) animation.play();
         else animation.pause();
@@ -110,6 +111,6 @@ const strokes = [
       updatePlayback();
     }, { threshold: 0.6 }).observe(logo);
     document.addEventListener("visibilitychange", updatePlayback);
-    reducedMotion.addEventListener("change", updatePlayback);
+    logoMotion.addEventListener("change", updatePlayback);
   }
 </script>

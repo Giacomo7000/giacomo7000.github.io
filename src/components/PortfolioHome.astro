@@ -232,15 +232,4 @@ const href = (path: string) => localizedPath(lang, path);
       history.replaceState(state, "");
     });
   });
-
-  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const observer = new IntersectionObserver((entries) => {
-      for (const { target, isIntersecting } of entries) {
-        if (!isIntersecting) continue;
-        target.classList.add("home-motion-in");
-        observer.unobserve(target);
-      }
-    }, { threshold: 0.1 });
-    document.querySelectorAll("[data-home-motion]").forEach((element) => observer.observe(element));
-  }
 </script>
