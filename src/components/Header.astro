@@ -173,8 +173,11 @@ const navigation = navItems.map(item => {
   @media (min-width: 921px) {
     .site-header[data-preview-home] .nav {
       width: min(100% - 32px, max(78%, 56rem), var(--max));
-      min-height: clamp(56px, 4.5vw, 66px);
+      min-height: clamp(54px, 4.2vw, 62px);
     }
+    .site-header[data-preview-home] .brand { font-size: 0.94rem; }
+    .site-header[data-preview-home] .brand :global(.gm-logo) { width: 30px; height: 30px; }
+    .site-header[data-preview-home] .nav-links a { font-size: 0.8rem; }
   }
   @media (max-width: 860px) {
     .nav { min-height: 58px; flex-wrap: wrap; gap: 0; }

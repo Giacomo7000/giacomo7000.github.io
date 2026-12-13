@@ -9,12 +9,13 @@ import { localizedPath, t } from "@lib/i18n";
 
 const { lang } = Astro.props as { lang: Lang };
 const copy = about[lang];
+const title = t(lang, "about");
 ---
 
-<BaseLayout lang={lang} title={copy.title} path={localizedPath(lang, "/about")} description={copy.description}>
+<BaseLayout lang={lang} title={title} path={localizedPath(lang, "/about")} description={copy.description}>
   <section class="about-hero container" aria-labelledby="about-title">
     <BackToHomeSection lang={lang} section="about" />
-    <p class="eyebrow">{copy.title}</p>
+    <p class="eyebrow">{title}</p>
     <div class="intro-grid">
       <h1 id="about-title">{copy.headline[0]} <span>{copy.headline[1]}</span></h1>
       <div class="intro-copy">

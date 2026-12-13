@@ -3,7 +3,7 @@ import type { Lang } from "@data/site";
 export const labels = {
   en: {
     home: "Home",
-    about: "About",
+    about: "About me",
     experience: "Experience",
     contributions: "Contributions",
     backContributions: "Back to contributions",
@@ -81,7 +81,7 @@ export const labels = {
   },
   it: {
     home: "Home",
-    about: "Chi sono",
+    about: "Su di me",
     experience: "Esperienze",
     contributions: "Sul campo",
     backContributions: "Torna a Sul campo",

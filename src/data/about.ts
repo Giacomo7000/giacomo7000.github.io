@@ -3,7 +3,6 @@ import { site } from "./site";
 // Both routes share one layout and keep their copy together.
 export const about = {
   it: {
-    title: "Chi sono",
     description: `Il percorso, il metodo e gli interessi di Giacomo Mariuzza, ${site.role.it}.`,
     headline: ["Ho iniziato amando la tecnologia.", "Ho continuato costruendola."],
     introduction: "Sono Giacomo Mariuzza. Il mio lavoro unisce sviluppo e consulenza su soluzioni AI: sviluppo software, comprendo le esigenze dei clienti e collaboro con i team tecnici per trasformare sfide complesse in soluzioni concrete basate sull’AI.",
@@ -35,7 +34,6 @@ export const about = {
     nextIntro: "Il mio modo di lavorare, messo in pratica."
   },
   en: {
-    title: "About",
     description: `Get to know Giacomo Mariuzza, his background in AI development and his approach to technical consulting.`,
     headline: ["I’ve always been curious about technology.", "Now I build with it."],
     introduction: "I’m Giacomo Mariuzza. I help clients work out where AI can solve a problem, then work with developers to design and build the software.",
