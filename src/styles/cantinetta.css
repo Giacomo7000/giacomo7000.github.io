@@ -42,7 +42,7 @@
 .rooms-toolbar { display: none; margin-top: 38px; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
 .museum[data-enhanced] .rooms-toolbar { display: block; }
 .room-tabs { display: flex; flex-wrap: wrap; gap: 7px; }
-.room-tab { min-height: 44px; padding: 9px 13px; border: 1px solid transparent; border-radius: 999px; background: transparent; color: var(--muted); font-size: 0.84rem; font-weight: 650; white-space: nowrap; cursor: pointer; transition: background 160ms ease, color 160ms ease, border-color 160ms ease; }
+.room-tab { min-height: 44px; padding: 9px 13px; border: 1px solid transparent; border-radius: 999px; background: transparent; color: var(--muted); font-size: 0.84rem; font-weight: 650; white-space: nowrap; cursor: var(--click-cursor, pointer); transition: background 160ms ease, color 160ms ease, border-color 160ms ease; }
 .room-tab span { margin-left: 7px; font-size: 0.72rem; font-variant-numeric: tabular-nums; }
 .room-tab[aria-pressed="true"] { border-color: var(--line); background: var(--tag); color: var(--text); }
 .room-tab:active { transform: scale(0.97); }
@@ -80,7 +80,7 @@
 .drawer-top { display: flex; justify-content: space-between; align-items: center; padding: 18px 24px; border-bottom: 1px solid var(--line); flex: none; }
 .drawer-top > span { color: var(--muted); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; }
 .drawer-top strong { color: var(--accent); }
-.drawer-close { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--text); font-size: 1.7rem; cursor: pointer; }
+.drawer-close { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--text); font-size: 1.7rem; cursor: var(--click-cursor, pointer); }
 .drawer-close:active { transform: scale(0.95); }
 .drawer-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
 .drawer-art { display: grid; place-items: center; min-height: 280px; padding: 32px; background: radial-gradient(ellipse, var(--tag), transparent 70%); }
@@ -100,7 +100,7 @@
 .drawer-sources a, .photo-credit a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); }
 .photo-credit { display: grid; gap: 6px; margin-top: 22px; color: var(--muted); font-size: 0.72rem; line-height: 1.65; }
 .drawer-bottom { padding: 16px 24px max(16px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); flex: none; display: flex; justify-content: flex-end; background: var(--surface); }
-.drawer-bottom .button { cursor: pointer; font-size: 0.85rem; gap: 22px; }
+.drawer-bottom .button { cursor: var(--click-cursor, pointer); font-size: 0.85rem; gap: 22px; }
 .record-back { display: inline-flex; min-height: 44px; align-items: center; margin-top: 24px; font-size: 0.85rem; color: var(--accent); }
 .museum-drawer .record-back { display: none; }
 

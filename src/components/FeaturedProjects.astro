@@ -84,7 +84,7 @@ const { projects, lang } = Astro.props as { projects: Awaited<ReturnType<typeof 
     font-weight: 720;
     font-size: clamp(0.75rem, 1.5vw, 0.94rem);
     line-height: 1.2;
-    cursor: pointer;
+    cursor: var(--click-cursor, pointer);
     transition: color 180ms ease-out, background 180ms ease-out;
   }
   .featured-tabs button strong { font-size: 0.97rem; color: var(--text); }

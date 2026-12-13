@@ -19,7 +19,7 @@ const label = Astro.props.label || "Theme";
     border-radius: 999px;
     background: color-mix(in srgb, var(--surface) 82%, transparent);
     color: var(--text);
-    cursor: pointer;
+    cursor: var(--click-cursor, pointer);
     transition: background var(--transition), transform var(--transition);
   }
 

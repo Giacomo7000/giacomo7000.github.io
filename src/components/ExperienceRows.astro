@@ -43,7 +43,7 @@ const { entries, lang } = Astro.props as { entries: CollectionEntry<"experiences
     gap: 20px;
     min-height: 76px;
     padding: 10px 0;
-    cursor: pointer;
+    cursor: var(--click-cursor, pointer);
     list-style: none;
   }
   summary::-webkit-details-marker { display: none; }

@@ -193,7 +193,7 @@ const navigation = navItems.map(item => {
       color: var(--text);
       font-size: 0.9rem;
       font-weight: 700;
-      cursor: pointer;
+      cursor: var(--click-cursor, pointer);
     }
     .menu-symbol { position: relative; width: 17px; height: 12px; }
     .menu-symbol::before, .menu-symbol::after {
