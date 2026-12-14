@@ -6,20 +6,20 @@ export const site = {
     it: "AI Solutions Consultant | AI Developer"
   },
   tagline: {
-    en: "AI development, technical consulting and software design.",
-    it: "Sviluppo AI, consulenza tecnica e software curato."
+    en: "Artificial intelligence, consulting and digital transformation.",
+    it: "Intelligenza artificiale, consulenza e trasformazione digitale."
   },
   description: {
-    en: "Giacomo Mariuzza helps teams decide where AI can help and builds software around what their users need.",
-    it: "Sviluppo software AI e consulenza sulle soluzioni: dalle esigenze aziendali a software concreti e curati nei dettagli."
+    en: "Giacomo Mariuzza, AI Solutions Consultant working on business process analysis, feasibility assessment and applied AI solution design.",
+    it: "Giacomo Mariuzza, AI Solutions Consultant. Analisi dei processi aziendali, valutazione di fattibilità e progettazione di soluzioni AI."
   },
   email: "giacomo.mariuzza@outlook.it",
   emailLabel: "giacomo.mariuzza [at] outlook.it",
   linkedin: "https://www.linkedin.com/in/giacomo-mariuzza-9a7228363/?skipRedirect=true",
   github: "https://github.com/Giacomo7000",
   cvPath: {
-    en: "/cv/CV_Giacomo_Mariuzza_english.pdf?v=20261024",
-    it: "/cv/CV_Giacomo_Mariuzza_italiano.pdf?v=20261024"
+    en: "/cv/CV_Giacomo_Mariuzza_english.pdf?v=20261214",
+    it: "/cv/CV_Giacomo_Mariuzza_italiano.pdf?v=20261214"
   },
   url: import.meta.env.PUBLIC_SITE_URL || "https://giacomo7000.github.io"
 };

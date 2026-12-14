@@ -132,7 +132,6 @@
 .home-contact .button:hover { background: var(--text); color: var(--bg); }
 .home-contact .button:focus-visible { outline-color: var(--bg); }
 @media (min-width: 921px) {
-  .home-emphasis { white-space: nowrap; }
   .portfolio-home .container {
     width: min(100% - var(--home-gutter), max(80%, 58rem), 1160px);
   }

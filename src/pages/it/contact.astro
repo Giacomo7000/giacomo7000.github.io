@@ -6,12 +6,13 @@ import SectionHeading from "@components/SectionHeading.astro";
 import { site } from "@data/site";
 
 const lang = "it";
+const intro = "Per opportunità professionali, progetti, collaborazioni o semplicemente per confrontarci.";
 ---
 
-<BaseLayout lang={lang} title="Contatti" path="/it/contact" description="Contatta Giacomo Mariuzza per conversazioni professionali e progetti AI applicati.">
+<BaseLayout lang={lang} title="Contatti" path="/it/contact" description={intro}>
   <section class="page-hero container">
     <BackToHomeSection lang={lang} section="contact" />
-    <SectionHeading eyebrow="Contatti" title="Scrivimi pure." lead="Per progetti, collaborazioni o semplicemente per parlare di AI, software e cose da costruire." />
+    <SectionHeading eyebrow="Contatti" title="Scrivimi pure." lead={intro} />
     <div class="contact-grid">
       <div class="contact-card card reveal">
         <h2>Link diretti</h2>

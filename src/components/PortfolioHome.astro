@@ -17,10 +17,10 @@ const [projects, { fieldwork, events }, experiences, certifications] = await Pro
 ]);
 const copy = lang === "it" ? {
   intro: [
-    "Lavoro con i clienti per capire dove l’AI può essere utile. ",
-    "Valuto la fattibilità",
-    " delle loro idee e sviluppo con il team applicazioni per analizzare documenti e ",
-    "automatizzare attività"
+    "Mi occupo di ",
+    "intelligenza artificiale applicata ai processi aziendali",
+    ". Analizzo esigenze e opportunità, valuto la fattibilità delle idee e progetto soluzioni per ",
+    "migliorare il modo in cui le persone lavorano"
   ],
   aboutLink: "Il mio percorso e il mio metodo",
   education: "Doppia laurea",
@@ -38,17 +38,17 @@ const copy = lang === "it" ? {
   events: "Eventi",
   eventsLead: "Appunti dalle conferenze e dagli incontri a cui ho assistito.",
   archiveLink: "Tutto l’archivio",
-  contactTitle: "Trasformiamo le idee in soluzioni AI.",
-  contactLead: "Vuoi parlare di sviluppo AI, consulenza tecnica o possibili collaborazioni? Mettiamoci in contatto."
+  contactTitle: "Confrontiamoci sulle prossime idee.",
+  contactLead: "Mi fa piacere conoscere persone, realtà e progetti interessati all’intelligenza artificiale, all’innovazione e alla trasformazione digitale. Sono sempre aperto a nuove opportunità di confronto e collaborazione."
 } : {
   intro: [
-    "At AiperTech, I help clients figure out where AI can make a difference and ",
-    "what’s feasible",
-    ". Then I work with developers to build tools that analyse documents and ",
-    "automate routine tasks"
+    "I work on ",
+    "applying AI to business processes",
+    ". I identify needs and opportunities, assess what’s feasible and design solutions that ",
+    "improve how people work"
   ],
   aboutLink: "My background and how I work",
-  education: "Dual degree",
+  education: "Double degree",
   educationLabel: "Master’s in AI & Cybersecurity with the University of Klagenfurt, in progress",
   certification: "Certification",
   hackathons: "Hackathons",
@@ -63,10 +63,10 @@ const copy = lang === "it" ? {
   events: "Events",
   eventsLead: "What I took away from the conferences and talks I attended.",
   archiveLink: "Explore the archive",
-  contactTitle: "Let’s talk about your AI project.",
-  contactLead: "Get in touch about AI development, technical consulting or working together."
+  contactTitle: "Let’s talk about what’s next.",
+  contactLead: "I enjoy meeting people and organisations working on AI, innovation and digital transformation. I’m always open to exchanging ideas and finding ways to work together."
 };
-const [intro, feasibility, development, automation] = copy.intro;
+const [intro, appliedAi, approach, outcome] = copy.intro;
 const href = (path: string) => localizedPath(lang, path);
 ---
 
@@ -76,7 +76,7 @@ const href = (path: string) => localizedPath(lang, path);
       <div class="home-intro">
         <p class="home-role eyebrow">{site.headlineRole}</p>
         <h1 id="home-title">Giacomo <span>Mariuzza</span></h1>
-        <p class="lead">{intro}<strong class="home-emphasis">{feasibility}</strong>{development}<strong class="home-emphasis">{automation}</strong>.</p>
+        <p class="lead">{intro}<strong class="home-emphasis">{appliedAi}</strong>{approach}<strong class="home-emphasis">{outcome}</strong>.</p>
         <div class="button-row home-actions">
           <Button href="#about">{copy.explore} <span aria-hidden="true">↓</span></Button>
           <Button href={href("/contact")} variant="secondary">{t(lang, "contactMe")}</Button>
