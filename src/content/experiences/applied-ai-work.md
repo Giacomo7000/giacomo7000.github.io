@@ -67,6 +67,12 @@ sections:
           en: "I help research new technologies, evaluate solutions, document projects and deliver AI training."
           it: "Contribuisco alla ricerca di nuove tecnologie, alla valutazione delle soluzioni, alla documentazione di progetto e alle attività di formazione sull’intelligenza artificiale."
   - title:
+      en: "Working with businesses at LEF events"
+      it: "Confronto con le aziende agli eventi LEF"
+    body:
+      en: "AiperTech was invited to exhibit at two consecutive events organised by LEF – Your digital revolution, in August 2025 and October 2026. I presented our proposed AI solutions and spoke directly with representatives from the invited companies, analysing the problems they faced in their processes and discussing where AI could help."
+      it: "Nell’agosto 2025 e nell’ottobre 2026 ho rappresentato AiperTech a due edizioni consecutive degli eventi di LEF – Your digital revolution, a cui l’azienda era invitata come espositore. Ho presentato le nostre proposte e mi sono confrontato direttamente con i referenti delle aziende invitate, analizzando insieme le criticità dei loro processi e discutendo dove l’AI potesse essere utile."
+  - title:
       en: "From the brief to the build"
       it: "Dall’analisi alla realizzazione"
     body:
