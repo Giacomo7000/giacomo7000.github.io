@@ -78,10 +78,6 @@ sections:
     body:
       en: |-
         My work connects business needs with what technology can offer. I look for solutions that are technically feasible and useful in the setting where people will adopt them.
-
-        Specific client and project details are confidential.
       it: |-
         Il mio lavoro collega le esigenze aziendali alle possibilità offerte dalla tecnologia. L’obiettivo è individuare soluzioni concretamente utilizzabili, considerando non soltanto la loro fattibilità tecnica, ma anche la loro utilità nel contesto in cui verranno adottate.
-
-        I dettagli specifici relativi a clienti e progetti restano riservati.
 ---
