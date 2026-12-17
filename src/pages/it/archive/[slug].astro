@@ -13,6 +13,6 @@ const { entry } = Astro.props;
 const lang = "it";
 ---
 
-<BaseLayout lang={lang} title={localize(entry.data.title, lang)} description={localize(entry.data.summary, lang)} path={`/it/archive/${entry.slug}`} image={entry.data.cover || "/og-image.svg"}>
+<BaseLayout lang={lang} title={localize(entry.data.title, lang)} description={localize(entry.data.summary, lang)} path={`/it/archive/${entry.slug}`} image={entry.data.cover || "/og-image.svg"} activeNav={entry.data.contribution ? "contributions" : "archive"}>
   <ArchiveDetail entry={entry} lang={lang} />
 </BaseLayout>

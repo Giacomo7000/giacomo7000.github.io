@@ -81,6 +81,7 @@ const archive = defineCollection({
     dateLabel: localizedString.optional(),
     contribution: z.object({
       order: z.number(),
+      showOnHome: z.boolean().default(true),
       title: localizedString,
       context: localizedString,
       description: localizedString
@@ -88,6 +89,9 @@ const archive = defineCollection({
     location: z.union([z.string(), localizedString]).optional(),
     order: z.number(),
     cover: z.string().optional(),
+    coverAlt: localizedString.optional(),
+    coverCaption: localizedString.optional(),
+    preserveCoverFraming: z.boolean().default(false),
     gallery: z.array(z.string()).default([]),
     tags: z.array(z.string()).default([]),
     links: z.array(z.object({

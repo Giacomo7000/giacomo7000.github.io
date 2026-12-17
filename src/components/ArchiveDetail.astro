@@ -10,6 +10,7 @@ const fieldwork = Boolean(entry.data.contribution);
 const backLabel = t(lang, fieldwork ? "backContributions" : "backArchive");
 const displayDate = formatArchiveDate(entry.data, lang);
 const location = typeof entry.data.location === "string" ? entry.data.location : entry.data.location && localize(entry.data.location, lang);
+const coverAlt = entry.data.coverAlt ? localize(entry.data.coverAlt, lang) : "";
 const sectionParagraphs = (body: string) => body.split(/\n\s*\n/).map((paragraph) => paragraph.trim()).filter(Boolean);
 ---
 
@@ -22,7 +23,12 @@ const sectionParagraphs = (body: string) => body.split(/\n\s*\n/).map((paragraph
     </p>
     <h1>{localize(entry.data.title, lang)}</h1>
     <p class="lead">{localize(entry.data.summary, lang)}</p>
-    {entry.data.cover && <img src={entry.data.cover} alt="" loading="eager" />}
+    {entry.data.cover && (
+      <figure>
+        <img src={entry.data.cover} alt={coverAlt} loading="eager" class:list={{ "preserve-framing": entry.data.preserveCoverFraming }} />
+        {entry.data.coverCaption && <figcaption>{localize(entry.data.coverCaption, lang)}</figcaption>}
+      </figure>
+    )}
   </header>
   <section class="detail-body">
     {entry.data.sections.map((section) => (
@@ -63,14 +69,28 @@ const sectionParagraphs = (body: string) => body.split(/\n\s*\n/).map((paragraph
     font-size: clamp(2.8rem, 7vw, 6.2rem);
   }
 
+  .detail-hero figure {
+    margin: 14px 0 0;
+  }
+
   .detail-hero img {
+    display: block;
     width: 100%;
     max-height: 560px;
     object-fit: cover;
     border: 1px solid var(--line);
     border-radius: var(--radius-lg);
     background: var(--surface);
-    margin-top: 14px;
+  }
+
+  .detail-hero img.preserve-framing {
+    object-fit: contain;
+  }
+
+  .detail-hero figcaption {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 0.875rem;
   }
 
   .detail-body {

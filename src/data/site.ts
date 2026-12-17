@@ -34,4 +34,5 @@ export const navItems = [
   { href: "/contact", key: "contact" }
 ] as const;
 
+export type NavKey = typeof navItems[number]["key"];
 export type Lang = "en" | "it";

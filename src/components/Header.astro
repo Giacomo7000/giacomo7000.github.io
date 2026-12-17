@@ -2,17 +2,19 @@
 import GMLogo from "./GMLogo.astro";
 import ThemeToggle from "./ThemeToggle.astro";
 import LanguageToggle from "./LanguageToggle.astro";
-import { navItems, type Lang } from "@data/site";
+import { navItems, type Lang, type NavKey } from "@data/site";
 import { localizedPath } from "@lib/i18n";
 import { t } from "@lib/i18n";
 
-const { lang, path } = Astro.props as { lang: Lang; path: string };
+const { lang, path, activeNav } = Astro.props as { lang: Lang; path: string; activeNav?: NavKey };
 const home = path === localizedPath(lang, "/");
 const navigation = navItems.map(item => {
   const page = localizedPath(lang, item.href);
   const target = home ? `#${item.key === "home" ? "top" : item.key}` : page;
-  const current = home ? (item.key === "home" ? "location" : undefined)
-    : (path === page || (item.href !== "/" && path.startsWith(page + "/"))) ? "page" : undefined;
+  const active = activeNav
+    ? item.key === activeNav
+    : path === page || (item.href !== "/" && path.startsWith(page + "/"));
+  const current = home ? (item.key === "home" ? "location" : undefined) : active ? "page" : undefined;
   return { target, label: t(lang, item.key), current };
 });
 ---
