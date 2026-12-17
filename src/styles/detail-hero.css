@@ -1,0 +1,12 @@
+.detail-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 58px);
+  align-items: center;
+}
+
+@media (min-width: 841px) {
+  .detail-hero:has(> img, > figure) {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 42%);
+  }
+}

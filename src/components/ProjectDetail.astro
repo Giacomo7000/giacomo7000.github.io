@@ -4,6 +4,7 @@ import type { CollectionEntry } from "astro:content";
 import type { Lang } from "@data/site";
 import { localize, localizedPath, t } from "@lib/i18n";
 import { formatProjectDate } from "@lib/dates";
+import "../styles/detail-hero.css";
 
 const { project, lang } = Astro.props as { project: CollectionEntry<"projects"> | CollectionEntry<"experiences">; lang: Lang };
 const experience = project.collection === "experiences" ? project : undefined;
@@ -66,10 +67,6 @@ const sectionParagraphs = (body: string) => body.split(/\n\s*\n/).map((paragraph
   }
 
   .detail-hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(300px, 42%);
-    gap: clamp(28px, 5vw, 58px);
-    align-items: center;
     margin-bottom: 28px;
   }
 
@@ -170,7 +167,6 @@ const sectionParagraphs = (body: string) => body.split(/\n\s*\n/).map((paragraph
   }
 
   @media (max-width: 840px) {
-    .detail-hero,
     .facts {
       grid-template-columns: 1fr;
     }

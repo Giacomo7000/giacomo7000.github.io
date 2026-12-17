@@ -91,7 +91,6 @@ const archive = defineCollection({
     cover: z.string().optional(),
     coverAlt: localizedString.optional(),
     coverCaption: localizedString.optional(),
-    preserveCoverFraming: z.boolean().default(false),
     gallery: z.array(z.string()).default([]),
     tags: z.array(z.string()).default([]),
     links: z.array(z.object({
