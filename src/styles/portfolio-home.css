@@ -63,11 +63,10 @@
 .home-actions .button:not(.secondary):hover { background: var(--text); }
 .home-actions .button span, .home-contact .button span { transition: transform 180ms ease-out; }
 .home-actions .button:hover span { transform: translateY(3px); }
-.home-cv, .home-text-link { color: var(--accent); font-weight: 730; }
-.home-cv { padding: 10px 8px; }
-.home-cv:hover, .home-text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
-.home-cv span, .home-text-link span { display: inline-block; margin-left: 5px; transition: transform 180ms ease-out; }
-.home-cv:hover span, .home-text-link:hover span, .home-contact .button:hover span { transform: translate(2px, -2px); }
+.home-text-link { color: var(--accent); font-weight: 730; }
+.home-text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.home-text-link span { display: inline-block; margin-left: 5px; transition: transform 180ms ease-out; }
+.home-text-link:hover span, .home-contact .button:hover span { transform: translate(2px, -2px); }
 
 .home-art {
   display: grid;
@@ -179,7 +178,6 @@
   .home-actions { gap: 6px 12px; }
   .home-actions .button { font-size: 0.9rem; }
   .home-actions .button.secondary { border: 0; padding-inline: 0; }
-  .home-cv { padding-inline: 0; font-size: 0.9rem; }
   .home-facts a { border-left: 0; padding: 10px 0; }
   .home-facts a + a { border-top: 1px solid var(--line); }
   .home-facts { gap: 0; }
@@ -192,5 +190,5 @@
   .home-opening h1 { font-size: clamp(2.45rem, 12.5vw, 2.8rem); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .home-actions .button:hover span, .home-cv:hover span, .home-text-link:hover span, .home-contact .button:hover span, .home-events .archive-card:hover img { transform: none; }
+  .home-actions .button:hover span, .home-text-link:hover span, .home-contact .button:hover span, .home-events .archive-card:hover img { transform: none; }
 }

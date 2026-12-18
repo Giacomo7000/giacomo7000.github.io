@@ -17,10 +17,6 @@ export const site = {
   emailLabel: "giacomo.mariuzza [at] outlook.it",
   linkedin: "https://www.linkedin.com/in/giacomo-mariuzza-9a7228363/?skipRedirect=true",
   github: "https://github.com/Giacomo7000",
-  cvPath: {
-    en: "/cv/CV_Giacomo_Mariuzza_english.pdf?v=20261214",
-    it: "/cv/CV_Giacomo_Mariuzza_italiano.pdf?v=20261214"
-  },
   url: import.meta.env.PUBLIC_SITE_URL || "https://giacomo7000.github.io"
 };
 

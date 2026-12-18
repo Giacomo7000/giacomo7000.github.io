@@ -81,7 +81,6 @@ const href = (path: string) => localizedPath(lang, path);
         <div class="button-row home-actions">
           <Button href="#about">{copy.explore} <span aria-hidden="true">↓</span></Button>
           <Button href={href("/contact")} variant="secondary">{t(lang, "contactMe")}</Button>
-          <a class="home-cv" href={site.cvPath[lang]}>{t(lang, "viewCv")} <span aria-hidden="true">↗</span></a>
         </div>
       </div>
       <div class="home-art" aria-hidden="true">

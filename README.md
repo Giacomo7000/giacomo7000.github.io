@@ -14,7 +14,7 @@ The website supports:
 - Project and archive detail pages generated from content collections.
 - Static routing for GitHub Pages.
 - Light/dark theme support.
-- Public assets for project covers, archive images, branding, favicon, and CV PDFs.
+- Public assets for project covers, archive images, branding, and favicon.
 - Optional analytics through public environment variables.
 
 ## Reading catalog
@@ -57,7 +57,7 @@ src/
   content/
     projects/        Project entries rendered into /projects and /it/projects
     archive/         Archive entries rendered into /archive and /it/archive
-  data/              Site-wide constants such as profile links, email, CV paths, and navigation items
+  data/              Site-wide constants such as profile links, email, and navigation items
   layouts/           Base HTML layout shared by all pages
   lib/               Localization, content loading, search data, and date formatting helpers
   pages/             Astro routes for EN and IT pages
@@ -65,7 +65,6 @@ src/
 
 public/
   assets/            Public images, SVGs, project covers, archive media, and brand files
-  cv/                Public downloadable CV PDFs
   favicon/           Favicon assets
 ```
 
@@ -124,12 +123,7 @@ Reusable helpers in `src/lib/i18n.ts` select localized strings, build localized 
 
 Public files live under `public/`, which is copied into the final static build. Project images and archive images are referenced through absolute public paths such as `/assets/projects/...`.
 
-The CV links are language-specific:
-
-```text
-public/cv/CV_Giacomo_Mariuzza_english.pdf
-public/cv/CV_Giacomo_Mariuzza_italiano.pdf
-```
+Keep local CV drafts in the Git-ignored `cv-drafts/` directory, outside the website build.
 
 Private source materials, drafts, raw documents, datasets, and unapproved client details are intentionally kept outside `public/` so they are not shipped with the website.
 
